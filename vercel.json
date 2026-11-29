@@ -1,0 +1,5 @@
+{
+  "buildCommand": "next build --webpack",
+  "devCommand": "next dev -H 0.0.0.0 --webpack",
+  "outputDirectory": ".next"
+}

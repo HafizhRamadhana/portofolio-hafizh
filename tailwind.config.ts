@@ -19,6 +19,15 @@ const config: Config = {
         display: ['Anton', 'Barlow Condensed', 'Impact', 'sans-serif'],
         body: ['Manrope', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
+      animation: {
+        'marquee-editorial': 'marquee 25s linear infinite',
+      },
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-33.333%)' },
+        },
+      },
     },
   },
   plugins: [],

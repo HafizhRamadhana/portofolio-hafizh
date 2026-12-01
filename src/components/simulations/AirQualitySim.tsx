@@ -1,97 +1,97 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Wind } from 'lucide-react';
+import { ProjectWorkflowSim } from './ProjectWorkflowSim';
 
 export function AirQualitySim({ lang }: { lang: 'id' | 'en' }) {
-  const [ppm, setPpm] = useState<number>(45);
+  const steps: [
+    { title: string; caption: string },
+    { title: string; caption: string },
+    { title: string; caption: string }
+  ] =
+    lang === 'id'
+      ? [
+          {
+            title: 'Udara terbaca',
+            caption: 'Sistem membaca kondisi udara di sekitar.',
+          },
+          {
+            title: 'Nilai tampil',
+            caption: 'Nilai hasil pembacaan kualitas udara tampil pada sistem.',
+          },
+          {
+            title: 'Status kualitas berubah',
+            caption: 'Status kualitas udara berubah mengikuti nilai pembacaan.',
+          },
+        ]
+      : [
+          {
+            title: 'Air read',
+            caption: 'System reads the surrounding air condition.',
+          },
+          {
+            title: 'Value displayed',
+            caption: 'Measured air quality value is shown by the system.',
+          },
+          {
+            title: 'Quality status changes',
+            caption: 'Air quality status updates according to the reading.',
+          },
+        ];
 
-  const getAqiStatus = (val: number) => {
-    if (val <= 50) {
-      return {
-        label: lang === 'id' ? 'Kualitas Udara: Sehat (Baik)' : 'Air Quality: Healthy & Clean',
-        statusClass: 'bg-[#111111] text-white',
-        rating: 'SEHAT (BAIK)',
-      };
-    } else if (val <= 100) {
-      return {
-        label: lang === 'id' ? 'Kualitas Udara: Sedang (Moderat)' : 'Air Quality: Moderate',
-        statusClass: 'bg-[#FF4D00] text-white',
-        rating: 'SEDANG',
-      };
-    } else {
-      return {
-        label: lang === 'id' ? 'Kualitas Udara: Tidak Sehat / Bahaya' : 'Air Quality: Hazard / Alert',
-        statusClass: 'bg-red-700 text-white',
-        rating: 'TIDAK SEHAT',
-      };
-    }
-  };
-
-  const status = getAqiStatus(ppm);
+  const readings = [
+    { value: '—', status: lang === 'id' ? 'Membaca udara...' : 'Reading air...', alert: false },
+    { value: '62', status: lang === 'id' ? 'Baik' : 'Good', alert: false },
+    { value: '115', status: lang === 'id' ? 'Berubah (Perlu Perhatian)' : 'Changed (Warning)', alert: true },
+  ];
 
   return (
-    <div className="p-5 bg-white border border-[#111111]/20 shadow-md">
-      <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111]/10">
-        <div className="flex items-center gap-2">
-          <Wind className="w-4 h-4 text-[#FF4D00]" />
-          <span className="font-extrabold text-xs uppercase tracking-wider text-[#111111]">
-            TELEMETRI SENSOR GAS MQ-135
-          </span>
-        </div>
-        <span className="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 bg-[#FF4D00] text-white">
-          Contoh simulasi
-        </span>
-      </div>
+    <ProjectWorkflowSim
+      lang={lang}
+      title={lang === 'id' ? 'ALUR MONITORING KUALITAS UDARA' : 'AIR QUALITY MONITORING FLOW'}
+      icon={<Wind className="w-4 h-4" />}
+      steps={steps}
+      renderStage={(step, reducedMotion) => {
+        const current = readings[step] ?? readings[2];
 
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <span className="text-xs uppercase font-extrabold text-[#666666]">
-            {lang === 'id' ? 'Konsentrasi Partikulat Gas:' : 'Gas Concentration:'}
-          </span>
-          <span className="font-display text-3xl font-black text-[#111111]">
-            {ppm} PPM
-          </span>
-        </div>
+        return (
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-white border border-[#111111]/15 p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#666666]">
+                  {lang === 'id' ? 'Nilai Pembacaan' : 'Measured Value'}
+                </p>
+                <p className="font-display text-3xl font-black text-[#111111] mt-1">
+                  {current.value}
+                </p>
+              </div>
 
-        <input
-          type="range"
-          min="20"
-          max="180"
-          value={ppm}
-          onChange={(e) => setPpm(Number(e.target.value))}
-          className="w-full accent-[#FF4D00] bg-[#E5E5E5] h-2.5 cursor-pointer"
-          aria-label="Atur konsentrasi gas simulasi"
-        />
+              <div
+                className={`p-3 border ${
+                  reducedMotion ? 'transition-none' : 'transition-colors duration-300'
+                } ${
+                  current.alert
+                    ? 'bg-[#FF4D00] border-[#FF4D00] text-white'
+                    : 'bg-[#111111] border-[#111111] text-white'
+                }`}
+              >
+                <p className="text-[10px] font-bold uppercase tracking-wider text-white/80">
+                  {lang === 'id' ? 'Status Kualitas' : 'Quality Status'}
+                </p>
+                <p className="text-sm font-black uppercase mt-2 leading-tight">
+                  {current.status}
+                </p>
+              </div>
+            </div>
 
-        <div className="flex justify-between text-[10px] uppercase font-bold text-[#888888]">
-          <span>20 PPM (Alami)</span>
-          <span>75 PPM (Kota)</span>
-          <span>180 PPM (Polusi Tinggi)</span>
-        </div>
-
-        <div className={`p-4 ${status.statusClass} flex items-center justify-between text-xs font-black uppercase tracking-wider`}>
-          <span>{status.label}</span>
-          <span className="border border-white/40 px-2 py-0.5 text-[10px]">
-            {status.rating}
-          </span>
-        </div>
-
-        <div className="flex gap-2 pt-1">
-          <button
-            onClick={() => setPpm(35)}
-            className="flex-1 py-1.5 bg-[#F4F1EA] hover:bg-[#111111] hover:text-white text-[11px] font-extrabold uppercase transition-colors border border-[#111111]/20"
-          >
-            {lang === 'id' ? 'Udara Bersih (35 PPM)' : 'Clean Air (35 PPM)'}
-          </button>
-          <button
-            onClick={() => setPpm(140)}
-            className="flex-1 py-1.5 bg-[#FF4D00] hover:bg-[#E04400] text-white text-[11px] font-extrabold uppercase transition-colors"
-          >
-            {lang === 'id' ? 'Asap Pekat (140 PPM)' : 'Heavy Smoke (140 PPM)'}
-          </button>
-        </div>
-      </div>
-    </div>
+            <div className="bg-white border border-[#111111]/15 px-3 py-2 text-[11px] font-bold text-[#111111] flex items-center justify-between">
+              <span className="text-[#666666] uppercase">{lang === 'id' ? 'Tahap:' : 'Stage:'}</span>
+              <span className="text-[#FF4D00]">{steps[step].title}</span>
+            </div>
+          </div>
+        );
+      }}
+    />
   );
 }

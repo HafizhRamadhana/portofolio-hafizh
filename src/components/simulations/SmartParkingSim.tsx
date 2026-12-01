@@ -1,99 +1,117 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Car, Compass } from 'lucide-react';
-
-interface ParkingSlot {
-  id: string;
-  name: string;
-  isOccupied: boolean;
-}
+import React from 'react';
+import { Car } from 'lucide-react';
+import { ProjectWorkflowSim } from './ProjectWorkflowSim';
 
 export function SmartParkingSim({ lang }: { lang: 'id' | 'en' }) {
-  const [slots, setSlots] = useState<ParkingSlot[]>([
-    { id: '1', name: 'A-01', isOccupied: true },
-    { id: '2', name: 'A-02', isOccupied: false },
-    { id: '3', name: 'A-03', isOccupied: false },
-    { id: '4', name: 'B-01', isOccupied: true },
-    { id: '5', name: 'B-02', isOccupied: true },
-    { id: '6', name: 'B-03', isOccupied: false },
-  ]);
-
-  const toggleSlot = (id: string) => {
-    setSlots((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, isOccupied: !s.isOccupied } : s))
-    );
-  };
-
-  const availableCount = slots.filter((s) => !s.isOccupied).length;
+  const steps: [
+    { title: string; caption: string },
+    { title: string; caption: string },
+    { title: string; caption: string }
+  ] =
+    lang === 'id'
+      ? [
+          {
+            title: 'Kendaraan masuk',
+            caption: 'Kendaraan masuk ke area parkir menuju slot kosong.',
+          },
+          {
+            title: 'Slot terdeteksi',
+            caption: 'Sistem mendeteksi keberadaan kendaraan pada slot.',
+          },
+          {
+            title: 'Status slot berubah',
+            caption: 'Status slot parkir berubah dari kosong menjadi terisi.',
+          },
+        ]
+      : [
+          {
+            title: 'Vehicle enters',
+            caption: 'Vehicle enters the parking area toward an open slot.',
+          },
+          {
+            title: 'Slot detected',
+            caption: 'System detects the vehicle in the parking slot.',
+          },
+          {
+            title: 'Slot status changes',
+            caption: 'Parking slot status updates from vacant to occupied.',
+          },
+        ];
 
   return (
-    <div className="p-5 bg-white border border-[#111111]/20 shadow-md">
-      <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111]/10">
-        <div className="flex items-center gap-2">
-          <Compass className="w-4 h-4 text-[#FF4D00]" />
-          <span className="font-extrabold text-xs uppercase tracking-wider text-[#111111]">
-            GRID SENSOR PARKIR CERDAS
-          </span>
-        </div>
-        <span className="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 bg-[#FF4D00] text-white">
-          Contoh simulasi
-        </span>
-      </div>
+    <ProjectWorkflowSim
+      lang={lang}
+      title={lang === 'id' ? 'ALUR SMART PARKING SYSTEM' : 'SMART PARKING SYSTEM FLOW'}
+      icon={<Car className="w-4 h-4" />}
+      steps={steps}
+      renderStage={(step, reducedMotion) => {
+        const slotOccupied = step === 2;
+        const slotDetected = step >= 1;
 
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <span className="text-xs uppercase font-extrabold text-[#666666]">
-            {lang === 'id' ? 'Slot Tersedia:' : 'Vacant Slots:'}
-          </span>
-          <span className="font-display text-3xl font-black text-[#FF4D00]">
-            {availableCount} / {slots.length}
-          </span>
-        </div>
-
-        <p className="text-xs text-[#555555]">
-          {lang === 'id'
-            ? 'Klik slot untuk simulasi sensor mobil masuk / keluar:'
-            : 'Click any slot to simulate vehicle arrival / departure:'}
-        </p>
-
-        {/* 6-Slot Grid */}
-        <div className="grid grid-cols-3 gap-2.5">
-          {slots.map((slot) => (
-            <button
-              key={slot.id}
-              onClick={() => toggleSlot(slot.id)}
-              className={`p-3 border-2 transition-all text-center cursor-pointer ${
-                slot.isOccupied
-                  ? 'bg-[#111111] border-[#111111] text-white'
-                  : 'bg-white border-[#FF4D00] text-[#111111] hover:bg-[#FF4D00]/10'
-              }`}
-              aria-label={`Toggle slot ${slot.name}`}
-            >
-              <p className="font-display text-lg font-black leading-none">{slot.name}</p>
-              <div className="mt-1 flex items-center justify-center gap-1 text-[10px] uppercase font-bold">
-                {slot.isOccupied ? (
-                  <>
-                    <Car className="w-3 h-3 text-[#FF4D00]" />
-                    <span>TERISI</span>
-                  </>
-                ) : (
-                  <span className="text-[#FF4D00] font-black">KOSONG</span>
-                )}
+        return (
+          <div className="space-y-3">
+            <div className="grid grid-cols-3 gap-2.5">
+              {/* Slot A1 - Target animasi */}
+              <div
+                className={`p-3 border-2 text-center ${
+                  reducedMotion ? 'transition-none' : 'transition-all duration-300'
+                } ${
+                  slotOccupied
+                    ? 'bg-[#111111] border-[#111111] text-white'
+                    : slotDetected
+                    ? 'bg-[#FF4D00] border-[#FF4D00] text-white'
+                    : 'bg-white border-[#FF4D00] text-[#111111]'
+                }`}
+              >
+                <p className="font-display text-lg font-black leading-none">A-01</p>
+                <div className="mt-1.5 flex items-center justify-center gap-1 text-[10px] font-black uppercase">
+                  <Car className="w-3.5 h-3.5" />
+                  <span>
+                    {slotOccupied
+                      ? lang === 'id'
+                        ? 'TERISI'
+                        : 'OCCUPIED'
+                      : slotDetected
+                      ? lang === 'id'
+                        ? 'TERDETEKSI'
+                        : 'DETECTED'
+                      : lang === 'id'
+                      ? 'MASUK...'
+                      : 'ENTERING...'}
+                  </span>
+                </div>
               </div>
-            </button>
-          ))}
-        </div>
 
-        <div className="p-2.5 bg-[#F4F1EA] text-[11px] font-mono font-bold text-[#333333] flex justify-between">
-          <span>PANDUAN DISPLAY:</span>
-          <span className="text-[#FF4D00]">
-            {availableCount > 0
-              ? `KOSONG: [ ${slots.filter((s) => !s.isOccupied).map((s) => s.name).join(', ')} ]`
-              : 'PARKIR PENUH'}
-          </span>
-        </div>
-      </div>
-    </div>
+              {/* Slot A2 - Kosong */}
+              <div className="p-3 border border-[#111111]/20 bg-white text-center text-[#111111]">
+                <p className="font-display text-lg font-black leading-none">A-02</p>
+                <p className="mt-1.5 text-[10px] font-black uppercase text-[#666666]">
+                  {lang === 'id' ? 'KOSONG' : 'VACANT'}
+                </p>
+              </div>
+
+              {/* Slot A3 - Kosong */}
+              <div className="p-3 border border-[#111111]/20 bg-white text-center text-[#111111]">
+                <p className="font-display text-lg font-black leading-none">A-03</p>
+                <p className="mt-1.5 text-[10px] font-black uppercase text-[#666666]">
+                  {lang === 'id' ? 'KOSONG' : 'VACANT'}
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border border-[#111111]/15 px-3 py-2 text-[11px] font-bold text-[#111111] flex items-center justify-between gap-2">
+              <span className="text-[#666666] uppercase">
+                {lang === 'id' ? 'Slot Kosong:' : 'Vacant Slots:'}
+              </span>
+              <span className="text-[#FF4D00] font-black">
+                {slotOccupied ? '2 / 3 (A-02, A-03)' : '3 / 3 (A-01, A-02, A-03)'}
+              </span>
+            </div>
+          </div>
+        );
+      }}
+    />
   );
 }

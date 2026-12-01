@@ -6,7 +6,7 @@ import { portfolioData } from '@/data/portfolioData';
 
 export function SectionSkills() {
   const { lang } = useLanguage();
-  const { skillsByCategory, translations } = portfolioData;
+  const { skillsByCategory, skillLogos, translations } = portfolioData;
 
   return (
     <section id="keahlian" className="py-24 sm:py-36 bg-[#F4F1EA] text-[#111111] overflow-hidden">
@@ -47,19 +47,32 @@ export function SectionSkills() {
 
               {/* Giant Skills List */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3 pt-2">
-                {cluster.skills.map((skill, sIdx) => (
-                  <div
-                    key={sIdx}
-                    className="group py-2 border-b border-[#111111]/10 flex items-baseline justify-between transition-colors"
-                  >
-                    <span className="font-display text-xl sm:text-3xl lg:text-4xl font-black text-[#222222] group-hover:text-[#FF4D00] group-hover:translate-x-2 transition-all duration-200 uppercase tracking-tight leading-none">
-                      {skill}
-                    </span>
-                    <span className="text-xs font-bold text-[#888888] group-hover:text-[#FF4D00] transition-colors ml-4 shrink-0">
-                      0{sIdx + 1}
-                    </span>
-                  </div>
-                ))}
+                {cluster.skills.map((skill, sIdx) => {
+                  const logoSrc = skillLogos[skill];
+                  return (
+                    <div
+                      key={sIdx}
+                      className="group py-2.5 border-b border-[#111111]/10 flex items-center justify-between gap-3 transition-colors"
+                    >
+                      <div className="flex items-center gap-3 sm:gap-4 min-w-0 group-hover:translate-x-2 transition-transform duration-200">
+                        {logoSrc && (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={logoSrc}
+                            alt={`Logo ${skill}`}
+                            className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 object-contain"
+                          />
+                        )}
+                        <span className="font-display text-xl sm:text-3xl lg:text-4xl font-black text-[#222222] group-hover:text-[#FF4D00] transition-colors duration-200 uppercase tracking-tight leading-none truncate">
+                          {skill}
+                        </span>
+                      </div>
+                      <span className="text-xs font-bold text-[#888888] group-hover:text-[#FF4D00] transition-colors ml-4 shrink-0">
+                        0{sIdx + 1}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
 
             </div>

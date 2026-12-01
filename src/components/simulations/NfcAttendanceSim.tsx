@@ -1,125 +1,111 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Wifi, CheckCircle, MapPin, RefreshCw, Smartphone, Database } from 'lucide-react';
+import React from 'react';
+import { CreditCard, MapPin, Database, Smartphone } from 'lucide-react';
+import { ProjectWorkflowSim } from './ProjectWorkflowSim';
 
 export function NfcAttendanceSim({ lang }: { lang: 'id' | 'en' }) {
-  const [step, setStep] = useState<'idle' | 'scanning' | 'geofence' | 'success'>('idle');
-  const [log, setLog] = useState<{ uid: string; time: string; loc: string } | null>(null);
-
-  const startSimulation = () => {
-    setStep('scanning');
-    setTimeout(() => {
-      setStep('geofence');
-      setTimeout(() => {
-        const now = new Date();
-        setLog({
-          uid: 'E4:7B:9A:21 (Mifare Classic 1K)',
-          time: now.toLocaleTimeString(),
-          loc: 'Radius 12m Kampus PNL (Valid)',
-        });
-        setStep('success');
-      }, 700);
-    }, 600);
-  };
-
-  const resetSimulation = () => {
-    setStep('idle');
-    setLog(null);
-  };
+  const steps: [
+    { title: string; caption: string },
+    { title: string; caption: string },
+    { title: string; caption: string }
+  ] =
+    lang === 'id'
+      ? [
+          {
+            title: 'Kartu ditempel',
+            caption: 'Smart card NFC ditempel ke area pembaca kartu.',
+          },
+          {
+            title: 'Lokasi GPS dicek',
+            caption: 'Geofencing GPS & Firebase Authentication memverifikasi presensi.',
+          },
+          {
+            title: 'Data tersimpan di Cloud Firestore',
+            caption: 'Data presensi disimpan otomatis ke Cloud Firestore.',
+          },
+        ]
+      : [
+          {
+            title: 'Card tapped',
+            caption: 'NFC smart card is tapped onto the card reader.',
+          },
+          {
+            title: 'GPS location checked',
+            caption: 'GPS geofencing & Firebase Authentication verify attendance.',
+          },
+          {
+            title: 'Saved to Cloud Firestore',
+            caption: 'Attendance record is stored in Cloud Firestore.',
+          },
+        ];
 
   return (
-    <div className="p-5 bg-white border border-[#111111]/20 shadow-md">
-      {/* Simulation Header */}
-      <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#111111]/10">
-        <div className="flex items-center gap-2">
-          <Smartphone className="w-4 h-4 text-[#FF4D00]" />
-          <span className="font-extrabold text-xs uppercase tracking-wider text-[#111111]">
-            DEMO SIMULASI SMART CARD NFC
-          </span>
-        </div>
-        <span className="text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 bg-[#FF4D00] text-white">
-          Contoh simulasi
-        </span>
-      </div>
+    <ProjectWorkflowSim
+      lang={lang}
+      title={lang === 'id' ? 'ALUR PRESENSI SMART CARD NFC' : 'NFC SMART CARD ATTENDANCE FLOW'}
+      icon={<Smartphone className="w-4 h-4" />}
+      steps={steps}
+      renderStage={(step, reducedMotion) => {
+        const nodes = [
+          {
+            icon: <CreditCard className="w-5 h-5" />,
+            label: 'NFC Card',
+            badge: step === 0 ? (lang === 'id' ? 'Ditempel' : 'Tapped') : 'OK',
+          },
+          {
+            icon: <MapPin className="w-5 h-5" />,
+            label: 'GPS & Auth',
+            badge: step === 1 ? (lang === 'id' ? 'Dicek' : 'Checking') : step > 1 ? 'Valid' : '—',
+          },
+          {
+            icon: <Database className="w-5 h-5" />,
+            label: 'Cloud Firestore',
+            badge: step === 2 ? (lang === 'id' ? 'Tersimpan' : 'Saved') : '—',
+          },
+        ];
 
-      <div className="space-y-4">
-        {step === 'idle' && (
-          <div className="text-center py-6 space-y-3 bg-[#F4F1EA] p-4">
-            <div className="w-12 h-12 mx-auto bg-[#111111] flex items-center justify-center text-white">
-              <Wifi className="w-6 h-6 rotate-90" />
-            </div>
-            <p className="text-xs text-[#333333] font-bold">
-              {lang === 'id'
-                ? 'Dekatkan Smart Card NFC mahasiswa ke area sensor simulasi:'
-                : 'Bring student NFC Smart Card near the simulated sensor:'}
-            </p>
-            <button
-              onClick={startSimulation}
-              className="px-6 py-2.5 bg-[#FF4D00] hover:bg-[#E04400] text-white text-xs font-black uppercase tracking-[0.15em] transition-all cursor-pointer shadow-sm active:scale-95"
-            >
-              {lang === 'id' ? '⚡ TAP KARTU NFC' : '⚡ TAP NFC CARD'}
-            </button>
-          </div>
-        )}
-
-        {step === 'scanning' && (
-          <div className="text-center py-8 space-y-2 bg-[#F4F1EA]">
-            <div className="w-8 h-8 mx-auto border-2 border-[#111111] border-t-transparent animate-spin" />
-            <p className="text-xs font-bold text-[#111111] uppercase tracking-wider">
-              {lang === 'id' ? 'MEMBACA UID KARTU FISIK...' : 'READING CARD UID...'}
-            </p>
-          </div>
-        )}
-
-        {step === 'geofence' && (
-          <div className="text-center py-8 space-y-2 bg-[#F4F1EA]">
-            <MapPin className="w-8 h-8 mx-auto text-[#FF4D00] animate-bounce" />
-            <p className="text-xs font-bold text-[#FF4D00] uppercase tracking-wider">
-              {lang === 'id' ? 'VERIFIKASI RADIUS GPS GEOFENCING...' : 'VERIFYING GPS GEOFENCE...'}
-            </p>
-          </div>
-        )}
-
-        {step === 'success' && log && (
+        return (
           <div className="space-y-3">
-            <div className="p-3 bg-[#111111] text-white flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
-              <CheckCircle className="w-4 h-4 text-[#FF4D00]" />
-              <span>{lang === 'id' ? 'PRESENSI BERHASIL DICATAT & DISINKRONISASI!' : 'ATTENDANCE VERIFIED & RECORDED!'}</span>
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 items-center">
+              {nodes.map((node, idx) => {
+                const active = step === idx;
+                const done = step > idx;
+                return (
+                  <div
+                    key={idx}
+                    className={`p-2.5 sm:p-3 border text-center ${
+                      reducedMotion ? 'transition-none' : 'transition-all duration-300'
+                    } ${
+                      active
+                        ? 'bg-[#FF4D00] border-[#FF4D00] text-white scale-[1.03] shadow-sm'
+                        : done
+                        ? 'bg-[#111111] border-[#111111] text-white'
+                        : 'bg-white border-[#111111]/15 text-[#666666]'
+                    }`}
+                  >
+                    <div className="flex justify-center mb-1.5">{node.icon}</div>
+                    <p className="text-[11px] font-black uppercase tracking-tight leading-tight">
+                      {node.label}
+                    </p>
+                    <p
+                      className={`text-[10px] font-bold mt-1 ${
+                        active || done ? 'text-white/90' : 'text-[#888888]'
+                      }`}
+                    >
+                      {node.badge}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
-
-            <div className="bg-[#F4F1EA] p-4 text-xs space-y-2 font-mono text-[#222222]">
-              <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
-                <span className="text-[#666666]">NFC UID:</span>
-                <span className="font-bold text-[#111111]">{log.uid}</span>
-              </div>
-              <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
-                <span className="text-[#666666]">WAKTU:</span>
-                <span className="font-bold text-[#111111]">{log.time}</span>
-              </div>
-              <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
-                <span className="text-[#666666]">GEOFENCE GPS:</span>
-                <span className="font-bold text-[#FF4D00]">{log.loc}</span>
-              </div>
-              <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5 border-t border-[#111111]/10 pt-1.5 font-bold">
-                <span className="text-[#666666]">DATABASE:</span>
-                <span className="text-[#111111] flex items-center gap-1">
-                  <Database className="w-3.5 h-3.5 text-[#FF4D00]" />
-                  Cloud Firestore Realtime Sync
-                </span>
-              </div>
+            <div className="bg-white border border-[#111111]/15 px-3 py-2 text-[11px] font-bold text-[#111111] flex items-center justify-between gap-2">
+              <span className="text-[#666666] uppercase">Status:</span>
+              <span className="text-[#FF4D00] text-right">{steps[step].title}</span>
             </div>
-
-            <button
-              onClick={resetSimulation}
-              className="w-full py-2 bg-white border border-[#111111] hover:bg-[#111111] hover:text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5"
-            >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>{lang === 'id' ? 'Ulangi Simulasi' : 'Restart Simulation'}</span>
-            </button>
           </div>
-        )}
-      </div>
-    </div>
+        );
+      }}
+    />
   );
 }

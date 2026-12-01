@@ -2,14 +2,17 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hafizh-ramadhana.vercel.app'),
-  title: 'Hafizh Ramadhana — Rekayasa Jaringan, IoT & Aplikasi',
+  metadataBase: new URL('https://portofolio-hafizh-pied.vercel.app'),
+  title: 'Hafizh Ramadhana — Jaringan, IoT & Pengembangan Aplikasi',
   description:
-    'Portofolio editorial Hafizh Ramadhana (S.Tr.Kom., IPK 3,76 Cum Laude). Fokus Jaringan, IoT, dan Pengembangan Aplikasi.',
+    'Portofolio Hafizh Ramadhana (S.Tr.Kom., IPK 3,76 Cum Laude). Lulusan Teknologi Rekayasa Komputer Jaringan dengan fokus Jaringan, IoT, dan Pengembangan Aplikasi.',
   authors: [{ name: 'Hafizh Ramadhana' }],
   openGraph: {
-    title: 'Hafizh Ramadhana — Network, IoT & Applications',
-    description: 'Sarjana Terapan Teknologi Rekayasa Komputer Jaringan (Cum Laude).',
+    url: 'https://portofolio-hafizh-pied.vercel.app',
+    siteName: 'Portofolio Hafizh Ramadhana',
+    type: 'website',
+    title: 'Hafizh Ramadhana — Jaringan, IoT & Pengembangan Aplikasi',
+    description: 'Sarjana Terapan Teknologi Rekayasa Komputer Jaringan (IPK 3,76 Cum Laude).',
     images: ['/foto-hafizh.png'],
   },
 };

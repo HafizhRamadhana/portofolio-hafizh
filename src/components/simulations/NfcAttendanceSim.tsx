@@ -88,20 +88,20 @@ export function NfcAttendanceSim({ lang }: { lang: 'id' | 'en' }) {
               <span>{lang === 'id' ? 'PRESENSI BERHASIL DICATAT & DISINKRONISASI!' : 'ATTENDANCE VERIFIED & RECORDED!'}</span>
             </div>
 
-            <div className="bg-[#F4F1EA] p-4 text-xs space-y-1.5 font-mono text-[#222222]">
-              <div className="flex justify-between">
+            <div className="bg-[#F4F1EA] p-4 text-xs space-y-2 font-mono text-[#222222]">
+              <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                 <span className="text-[#666666]">NFC UID:</span>
                 <span className="font-bold text-[#111111]">{log.uid}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                 <span className="text-[#666666]">WAKTU:</span>
                 <span className="font-bold text-[#111111]">{log.time}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5">
                 <span className="text-[#666666]">GEOFENCE GPS:</span>
                 <span className="font-bold text-[#FF4D00]">{log.loc}</span>
               </div>
-              <div className="flex justify-between border-t border-[#111111]/10 pt-1.5 font-bold">
+              <div className="flex flex-wrap justify-between gap-x-3 gap-y-0.5 border-t border-[#111111]/10 pt-1.5 font-bold">
                 <span className="text-[#666666]">DATABASE:</span>
                 <span className="text-[#111111] flex items-center gap-1">
                   <Database className="w-3.5 h-3.5 text-[#FF4D00]" />

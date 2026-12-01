@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { portfolioData } from '@/data/portfolioData';
-import { ArrowUpRight } from 'lucide-react';
 
 export function SectionJourney() {
   const { lang } = useLanguage();
@@ -14,7 +13,7 @@ export function SectionJourney() {
     ? timeline
     : timeline.filter((item) => item.category === filter);
 
-  const filterTabs = [
+  const filterTabs: Array<{ key: 'all' | 'work' | 'education' | 'organization'; label: string }> = [
     { key: 'all', label: lang === 'id' ? 'Semua' : 'All' },
     { key: 'work', label: lang === 'id' ? 'Magang Industri' : 'Industrial Work' },
     { key: 'education', label: lang === 'id' ? 'Pendidikan' : 'Education' },
@@ -30,7 +29,9 @@ export function SectionJourney() {
           <div>
             <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#FF4D00] mb-2">
               <span>({translations.sections.journeyNumber})</span>
-              <span className="text-white">REKAM JEJAK // TIMELINE</span>
+              <span className="text-white">
+                {lang === 'id' ? 'REKAM JEJAK' : 'TIMELINE'}
+              </span>
             </div>
             <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-white uppercase tracking-tight">
               {translations.sections.journeyTitle[lang]}
@@ -42,7 +43,7 @@ export function SectionJourney() {
             {filterTabs.map((tab) => (
               <button
                 key={tab.key}
-                onClick={() => setFilter(tab.key as any)}
+                onClick={() => setFilter(tab.key)}
                 className={`px-4 py-2 text-xs uppercase font-extrabold tracking-wider transition-all cursor-pointer ${
                   filter === tab.key
                     ? 'bg-[#FF4D00] text-white'
@@ -57,7 +58,7 @@ export function SectionJourney() {
 
         {/* Timeline Besar Per Tahun (Garasi Drift Magazine Style) */}
         <div className="mt-12 sm:mt-16 divide-y divide-white/15">
-          {filtered.map((item, idx) => {
+          {filtered.map((item) => {
             const yearMatch = item.period.match(/\b(20\d\d)\b/);
             const mainYear = yearMatch ? yearMatch[1] : '2025';
 
@@ -102,7 +103,7 @@ export function SectionJourney() {
                 {/* Kolom 3: Rincian Poin Tugas & Prestasi */}
                 <div className="lg:col-span-5 space-y-3 pt-2 lg:pt-0">
                   <p className="text-xs uppercase tracking-widest text-[#666666] font-bold">
-                    // DOKUMENTASI & KONTRIBUSI
+                    {lang === 'id' ? '// DOKUMENTASI & KONTRIBUSI' : '// CONTRIBUTIONS & HIGHLIGHTS'}
                   </p>
                   <ul className="space-y-2.5">
                     {item.highlights[lang].map((point, pIdx) => (

@@ -3,33 +3,40 @@
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { portfolioData } from '@/data/portfolioData';
-import { ArrowUpRight, Check } from 'lucide-react';
 
 export function SectionAbout() {
   const { lang } = useLanguage();
   const { personal, translations } = portfolioData;
 
   const openingStatement = {
-    id: 'MEMBANGUN INFRASTRUKTUR JARINGAN YANG TANGGUH, INTEGRASI IOT PREPISI, SERTA PROSEDUR KERJA TEKNIKAL BERSTANDAR TINGGI.',
-    en: 'BUILDING RESILIENT NETWORK ARCHITECTURES, PRECISION IOT INTEGRATION, AND HIGH-STANDARD INDUSTRIAL OPERATIONS.',
+    id: 'MEMBANGUN JARINGAN KOMPUTER YANG ANDAL, INTEGRASI IOT PRESISI, SERTA PEMELIHARAAN SISTEM SESUAI PROSEDUR KERJA.',
+    en: 'BUILDING RELIABLE COMPUTER NETWORKS, PRECISION IOT INTEGRATION, AND STRUCTURED SYSTEM MAINTENANCE.',
   };
 
   const corePillars = [
     {
-      label: lang === 'id' ? 'Pemeliharaan & K3 Lapangan' : 'Maintenance & OHS Protocol',
-      desc: lang === 'id' ? 'Kepatuhan prosedur K3 operasional kelistrikan & pemeliharaan perangkat di PT PLN (Persero) UP2D Aceh.' : 'Rigorous adherence to industrial safety and hardware maintenance protocols at PT PLN UP2D.',
+      label: lang === 'id' ? 'Pemeliharaan & Keselamatan Kerja' : 'Maintenance & Workplace Safety',
+      desc: lang === 'id'
+        ? 'Membantu pemeliharaan dan pemeriksaan perangkat sesuai prosedur kerja dan keselamatan kerja di PT PLN (Persero) UP2D Aceh.'
+        : 'Assisted hardware maintenance and inspection following operational and safety procedures at PT PLN (Persero) UP2D Aceh.',
     },
     {
-      label: lang === 'id' ? 'Troubleshooting & Pengujian' : 'Systematic Troubleshooting',
-      desc: lang === 'id' ? 'Diagnostik akar masalah jaringan IP Cisco, kalibrasi sensor mikrokontroler, dan pengujian menyeluruh.' : 'Root-cause diagnostic methodology on Cisco IP networks, sensor telemetry, and hardware testing.',
+      label: lang === 'id' ? 'Pengujian & Troubleshooting' : 'Testing & Troubleshooting',
+      desc: lang === 'id'
+        ? 'Terbiasa memeriksa kondisi peralatan, mengidentifikasi potensi gangguan, serta menguji sistem secara menyeluruh.'
+        : 'Experienced in inspecting equipment condition, identifying potential faults, and testing systems thoroughly.',
     },
     {
-      label: lang === 'id' ? 'Dokumentasi Sistematis' : 'Technical Documentation',
-      desc: lang === 'id' ? 'Penyusunan log pemeliharaan preventif, SOP operasional, serta laporan teknis terstruktur.' : 'Standard operational procedure writing, preventative maintenance logging, and structured reports.',
+      label: lang === 'id' ? 'Dokumentasi Sistematis' : 'Systematic Documentation',
+      desc: lang === 'id'
+        ? 'Mendokumentasikan hasil kegiatan pemeliharaan dan pengujian teknis secara sistematis dan terstruktur.'
+        : 'Documented maintenance activities and technical testing results systematically and clearly.',
     },
     {
-      label: lang === 'id' ? 'Kepemimpinan & Organisasi' : 'Leadership & Coordination',
-      desc: lang === 'id' ? 'Pengalaman memimpin 5 program kerja unggulan GenBI dan kepanitiaan legislatif kampus.' : 'Proven record directing 5 flagship community programs in GenBI and campus legislative assemblies.',
+      label: lang === 'id' ? 'Kepemimpinan & Kerja Tim' : 'Leadership & Teamwork',
+      desc: lang === 'id'
+        ? 'Berpengalaman memimpin 5 program kerja GenBI, kepanitiaan DPM, Satgas, serta koordinasi tim teknis.'
+        : 'Experienced in leading 5 GenBI work programs, DPM organizing committees, Student Task Force, and technical team coordination.',
     },
   ];
 
@@ -42,7 +49,9 @@ export function SectionAbout() {
           <span className="text-[#FF4D00] font-black text-sm">
             ({translations.sections.aboutNumber})
           </span>
-          <span className="text-[#111111]">TENTANG SAYA // ABOUT</span>
+          <span className="text-[#111111]">
+            {lang === 'id' ? 'TENTANG SAYA' : 'ABOUT ME'}
+          </span>
           <span className="ml-auto hidden sm:inline text-[#888888]">
             BIREUEN, ACEH • POLITEKNIK NEGERI LHOKSEUMAWE
           </span>
@@ -50,7 +59,7 @@ export function SectionAbout() {
 
         {/* Kalimat Pembuka Berukuran Besar (Editorial Statement) */}
         <div className="mt-12 sm:mt-16">
-          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#111111] leading-[0.95] tracking-tight uppercase max-w-5xl">
+          <h2 className="font-display text-3xl sm:text-6xl lg:text-7xl font-black text-[#111111] leading-[0.95] tracking-tight uppercase max-w-5xl">
             {openingStatement[lang]}
           </h2>
         </div>
@@ -67,24 +76,32 @@ export function SectionAbout() {
             {/* Quick Facts Strip */}
             <div className="pt-6 border-t border-[#111111]/15 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-[#666666] font-bold">Pendidikan Formal</p>
+                <p className="text-[11px] uppercase tracking-wider text-[#666666] font-bold">
+                  {lang === 'id' ? 'Pendidikan Formal' : 'Formal Education'}
+                </p>
                 <p className="font-extrabold text-[#111111] mt-1">Politeknik Negeri Lhokseumawe</p>
                 <p className="text-xs text-[#555555]">Teknologi Rekayasa Komputer Jaringan (2022–2026)</p>
-                <p className="text-xs text-[#FF4D00] font-bold mt-0.5">Lulus September 2026</p>
+                <p className="text-xs text-[#FF4D00] font-bold mt-0.5">
+                  {lang === 'id' ? 'Lulus September 2026' : 'Graduated September 2026'}
+                </p>
               </div>
 
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-[#666666] font-bold">Pengalaman Industri</p>
+                <p className="text-[11px] uppercase tracking-wider text-[#666666] font-bold">
+                  {lang === 'id' ? 'Pengalaman Industri' : 'Industrial Experience'}
+                </p>
                 <p className="font-extrabold text-[#111111] mt-1">PT PLN (Persero) UP2D Aceh</p>
-                <p className="text-xs text-[#555555]">Peserta Magang Pemeliharaan & SCADA IP</p>
-                <p className="text-xs text-[#111111] font-semibold mt-0.5">Februari – Juli 2025 (6 Bulan)</p>
+                <p className="text-xs text-[#555555]">
+                  {lang === 'id' ? 'Peserta Magang – Bidang Pemeliharaan' : 'Maintenance Intern'}
+                </p>
+                <p className="text-xs text-[#111111] font-semibold mt-0.5">Februari – Juli 2025</p>
               </div>
             </div>
 
             {/* 4 Pilar Kerja */}
             <div className="pt-6 border-t border-[#111111]/15">
               <p className="text-xs uppercase tracking-widest text-[#666666] font-extrabold mb-4">
-                // KARAKTERISTIK TEKNIKAL & OPERASIONAL
+                {lang === 'id' ? '// KEUNGGULAN KERJA' : '// WORK STRENGTHS'}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {corePillars.map((pillar, idx) => (
@@ -104,7 +121,7 @@ export function SectionAbout() {
           </div>
 
           {/* Kolom Kanan: Angka Raksasa IPK 3,76 (Editorial Stat) */}
-          <div className="lg:col-span-5 bg-[#111111] text-[#F4F1EA] p-8 sm:p-12 shadow-2xl relative">
+          <div className="lg:col-span-5 bg-[#111111] text-[#F4F1EA] p-6 sm:p-12 shadow-2xl relative">
             
             {/* Top Stat Tag */}
             <div className="flex items-center justify-between pb-4 border-b border-white/20 text-xs font-bold tracking-widest uppercase">

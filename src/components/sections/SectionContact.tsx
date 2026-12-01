@@ -13,7 +13,7 @@ export function SectionContact() {
   const [formData, setFormData] = useState({
     name: '',
     company: '',
-    subject: formText.subjectOptions[0].id,
+    subjectIndex: 0,
     message: '',
   });
 
@@ -21,7 +21,8 @@ export function SectionContact() {
     e.preventDefault();
     const sender = formData.name.trim() || 'Rekan Profesional';
     const comp = formData.company.trim() || '-';
-    const subj = formData.subject || 'Diskusi Kerja';
+    const selectedOpt = formText.subjectOptions[formData.subjectIndex] || formText.subjectOptions[0];
+    const subj = selectedOpt[lang] || 'Diskusi Kerja';
     const msg = formData.message.trim() || 'Halo Hafizh, saya tertarik berdiskusi mengenai peluang kerja / implementasi proyek.';
 
     const payload = `Halo Hafizh Ramadhana,\n\nNama: ${sender}\nInstansi: ${comp}\nTopik: ${subj}\n\nPesan:\n${msg}\n\n-- Dikirim via Portofolio`;
@@ -37,15 +38,17 @@ export function SectionContact() {
           <span className="font-black text-sm">
             ({translations.sections.contactNumber})
           </span>
-          <span className="text-white">HUBUNGI SAYA // GET IN TOUCH</span>
+          <span className="text-white">
+            {lang === 'id' ? 'HUBUNGI SAYA' : 'GET IN TOUCH'}
+          </span>
           <span className="ml-auto hidden sm:inline text-[#888888]">
-            BIREUEN, ACEH • FAST RESPONSE
+            BIREUEN, ACEH
           </span>
         </div>
 
         {/* Judul Sangat Besar (Garasi Drift Magazine Style) */}
         <div className="mt-12 sm:mt-16">
-          <h2 className="font-display text-5xl sm:text-7xl lg:text-9xl font-black text-white uppercase tracking-tight leading-[0.88]">
+          <h2 className="font-display text-5xl sm:text-7xl lg:text-9xl font-black text-white uppercase tracking-tight leading-[0.88] break-words">
             {lang === 'id' ? 'MARI BERKOLABORASI' : "LET'S BUILD TOGETHER"}
           </h2>
           <p className="text-base sm:text-xl text-[#AAAAAA] font-bold mt-6 max-w-2xl leading-relaxed">
@@ -61,7 +64,7 @@ export function SectionContact() {
           {/* Direct Channels */}
           <div className="lg:col-span-5 space-y-6">
             <p className="text-xs uppercase font-extrabold tracking-widest text-[#FF4D00]">
-              // SALURAN RESMI
+              {lang === 'id' ? '// SALURAN RESMI' : '// DIRECT CHANNELS'}
             </p>
 
             <div className="space-y-4">
@@ -79,7 +82,7 @@ export function SectionContact() {
                     </div>
                     <div>
                       <p className="text-[10px] uppercase font-bold text-[#888888] group-hover:text-white">
-                        WhatsApp Langsung
+                        {lang === 'id' ? 'WhatsApp Langsung' : 'Direct WhatsApp'}
                       </p>
                       <p className="font-display text-2xl font-black text-white group-hover:text-white">
                         +62 813-7675-2304
@@ -102,7 +105,7 @@ export function SectionContact() {
                     </div>
                     <div>
                       <p className="text-[10px] uppercase font-bold text-[#888888] group-hover:text-white">
-                        Email Resmi
+                        {lang === 'id' ? 'Email Resmi' : 'Official Email'}
                       </p>
                       <p className="font-display text-xl sm:text-2xl font-black text-white group-hover:text-white break-all">
                         {personal.email}
@@ -120,7 +123,7 @@ export function SectionContact() {
                 </div>
                 <div>
                   <p className="text-[10px] uppercase font-bold text-[#888888]">
-                    Domisili
+                    {lang === 'id' ? 'Domisili' : 'Location'}
                   </p>
                   <p className="font-bold text-white text-base">
                     {personal.location}
@@ -137,13 +140,13 @@ export function SectionContact() {
           </div>
 
           {/* Simple WhatsApp Form */}
-          <div className="lg:col-span-7 bg-[#1A1A1A] p-8 sm:p-12 border border-white/15 shadow-2xl">
+          <div className="lg:col-span-7 bg-[#1A1A1A] p-5 sm:p-12 border border-white/15 shadow-2xl">
             <div className="pb-6 mb-8 border-b border-white/15">
               <p className="text-xs uppercase font-extrabold tracking-widest text-[#FF4D00]">
-                // FORMULIR PESAN WHATSAPP
+                {lang === 'id' ? '// FORMULIR PESAN WHATSAPP' : '// WHATSAPP MESSAGE FORM'}
               </p>
               <h3 className="font-display text-3xl font-black text-white uppercase mt-1">
-                KIRIM PESAN SINGKAT
+                {lang === 'id' ? 'KIRIM PESAN SINGKAT' : 'SEND A QUICK MESSAGE'}
               </h3>
             </div>
 
@@ -183,12 +186,12 @@ export function SectionContact() {
                   {formText.subjectLabel[lang]}
                 </label>
                 <select
-                  value={formData.subject}
-                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  value={formData.subjectIndex}
+                  onChange={(e) => setFormData({ ...formData, subjectIndex: Number(e.target.value) })}
                   className="w-full px-4 py-3 bg-[#111111] border border-white/20 focus:border-[#FF4D00] text-sm text-white outline-none transition-colors cursor-pointer"
                 >
                   {formText.subjectOptions.map((opt, oIdx) => (
-                    <option key={oIdx} value={opt[lang]} className="bg-[#111111] text-white">
+                    <option key={oIdx} value={oIdx} className="bg-[#111111] text-white">
                       {opt[lang]}
                     </option>
                   ))}

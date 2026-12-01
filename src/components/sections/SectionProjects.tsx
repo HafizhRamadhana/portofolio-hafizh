@@ -9,7 +9,7 @@ import { ScadaTemperatureSim } from '@/components/simulations/ScadaTemperatureSi
 import { SmartTrashSim } from '@/components/simulations/SmartTrashSim';
 import { AirQualitySim } from '@/components/simulations/AirQualitySim';
 import { SmartParkingSim } from '@/components/simulations/SmartParkingSim';
-import { ChevronDown, ChevronUp, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 
 export function SectionProjects() {
   const { lang } = useLanguage();
@@ -17,7 +17,6 @@ export function SectionProjects() {
 
   // Set the first (skripsi) project expanded by default
   const [expandedId, setExpandedId] = useState<string | null>(projects[0]?.id || null);
-  const [hoveredProject, setHoveredProject] = useState<ProjectData | null>(null);
 
   const toggleExpand = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id));
@@ -49,7 +48,9 @@ export function SectionProjects() {
           <div>
             <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#FF4D00] mb-2">
               <span>({translations.sections.projectsNumber})</span>
-              <span className="text-[#111111]">PORTOFOLIO // SELECTED WORKS</span>
+              <span className="text-[#111111]">
+                {lang === 'id' ? 'PORTOFOLIO PROYEK' : 'SELECTED WORKS'}
+              </span>
             </div>
             <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#111111] uppercase tracking-tight">
               {translations.sections.projectsTitle[lang]}
@@ -71,11 +72,9 @@ export function SectionProjects() {
             return (
               <div
                 key={project.id}
-                onMouseEnter={() => setHoveredProject(project)}
-                onMouseLeave={() => setHoveredProject(null)}
                 className={`py-8 sm:py-10 transition-colors ${
                   project.isFeatured ? 'bg-white/40' : ''
-                } ${isExpanded ? 'bg-white p-6 sm:p-10 shadow-lg border-l-4 border-l-[#FF4D00]' : 'hover:bg-white/60'}`}
+                } ${isExpanded ? 'bg-white p-4 sm:p-10 shadow-lg border-l-4 border-l-[#FF4D00]' : 'hover:bg-white/60'}`}
               >
                 {/* Header Row Clickable */}
                 <div
@@ -101,7 +100,7 @@ export function SectionProjects() {
                         <div className="flex items-center gap-2 mb-1">
                           <span className="px-2.5 py-0.5 bg-[#FF4D00] text-white text-[10px] font-black uppercase tracking-widest flex items-center gap-1">
                             <Sparkles className="w-3 h-3" />
-                            SKRIPSI UTAMA // FLAGSHIP PROJECT
+                            {lang === 'id' ? 'PROYEK AKHIR / SKRIPSI' : 'UNDERGRADUATE THESIS'}
                           </span>
                         </div>
                       )}
@@ -137,7 +136,7 @@ export function SectionProjects() {
                     <div className="lg:col-span-6 space-y-6">
                       <div className="space-y-2">
                         <p className="text-xs uppercase tracking-widest text-[#FF4D00] font-black">
-                          // PERAN & TANGGUNG JAWAB:
+                          {lang === 'id' ? '// PERAN & TANGGUNG JAWAB:' : '// ROLE & RESPONSIBILITIES:'}
                         </p>
                         <p className="text-sm font-bold text-[#111111]">
                           {project.role[lang]}
@@ -146,7 +145,7 @@ export function SectionProjects() {
 
                       <div className="space-y-2">
                         <p className="text-xs uppercase tracking-widest text-[#666666] font-black">
-                          // DESKRIPSI SISTEM:
+                          {lang === 'id' ? '// DESKRIPSI SISTEM:' : '// SYSTEM DESCRIPTION:'}
                         </p>
                         <p className="text-sm text-[#333333] leading-relaxed font-medium">
                           {project.description[lang]}
@@ -156,7 +155,7 @@ export function SectionProjects() {
                       {/* Tech Stack List */}
                       <div className="space-y-2">
                         <p className="text-xs uppercase tracking-widest text-[#666666] font-black">
-                          // INSTRUMEN & TEKNOLOGI:
+                          {lang === 'id' ? '// TEKNOLOGI:' : '// TECHNOLOGIES:'}
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {project.technologies.map((t, tIdx) => (

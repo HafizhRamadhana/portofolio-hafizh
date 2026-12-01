@@ -16,12 +16,12 @@ import { Footer } from '@/components/layout/Footer';
 export default function HomePage() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[#F4F1EA] text-[#111111] flex flex-col selection:bg-[#FF4D00] selection:text-white">
+      <div className="min-h-screen bg-[#F4F1EA] text-[#111111] flex flex-col overflow-x-hidden selection:bg-[#FF4D00] selection:text-white">
         {/* Sticky Editorial Navbar */}
         <Navbar />
 
         {/* Main Content Sections */}
-        <main className="flex-1">
+        <main className="flex-1 overflow-x-hidden">
           <Hero />
           <MarqueeTicker />
           <SectionAbout />

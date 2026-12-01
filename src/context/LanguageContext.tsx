@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useCallback, useSyncExternalStore } from 'react';
 import { Language } from '@/data/portfolioData';
 
 interface LanguageContextType {
@@ -15,26 +15,38 @@ const LanguageContext = createContext<LanguageContextType>({
   toggleLang: () => {},
 });
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState<Language>('id');
+const LANG_EVENT = 'portfolio-lang-change';
 
-  useEffect(() => {
-    // Check localStorage or browser language on mount
-    const saved = localStorage.getItem('portfolio_lang') as Language;
-    if (saved && (saved === 'id' || saved === 'en')) {
-      setLang(saved);
-    }
+function subscribeLang(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener(LANG_EVENT, callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener(LANG_EVENT, callback);
+  };
+}
+
+function getClientLang(): Language {
+  const saved = window.localStorage.getItem('portfolio_lang');
+  return saved === 'en' ? 'en' : 'id';
+}
+
+function getServerLang(): Language {
+  return 'id';
+}
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const lang = useSyncExternalStore(subscribeLang, getClientLang, getServerLang);
+
+  const handleSetLang = useCallback((newLang: Language) => {
+    window.localStorage.setItem('portfolio_lang', newLang);
+    window.dispatchEvent(new Event(LANG_EVENT));
   }, []);
 
-  const handleSetLang = (newLang: Language) => {
-    setLang(newLang);
-    localStorage.setItem('portfolio_lang', newLang);
-  };
-
-  const toggleLang = () => {
+  const toggleLang = useCallback(() => {
     const nextLang: Language = lang === 'id' ? 'en' : 'id';
     handleSetLang(nextLang);
-  };
+  }, [lang, handleSetLang]);
 
   return (
     <LanguageContext.Provider value={{ lang, setLang: handleSetLang, toggleLang }}>

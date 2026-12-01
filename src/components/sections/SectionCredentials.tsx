@@ -4,7 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { portfolioData, CredentialItem } from '@/data/portfolioData';
 import { ImageWithFallback } from '@/components/common/ImageWithFallback';
-import { ArrowLeft, ArrowRight, ZoomIn, X, Award, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ZoomIn, X, ShieldCheck } from 'lucide-react';
 
 export function SectionCredentials() {
   const { lang } = useLanguage();
@@ -46,7 +46,9 @@ export function SectionCredentials() {
           <div>
             <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#FF4D00] mb-2">
               <span>({translations.sections.credentialsNumber})</span>
-              <span className="text-[#111111]">KREDENSIAL // CREDENTIALS</span>
+              <span className="text-[#111111]">
+                {lang === 'id' ? 'SERTIFIKASI & PRESTASI' : 'CREDENTIALS'}
+              </span>
             </div>
             <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#111111] uppercase tracking-tight">
               {translations.sections.credentialsTitle[lang]}
@@ -56,7 +58,7 @@ export function SectionCredentials() {
           {/* Slider Controls */}
           <div className="flex items-center gap-3">
             <span className="text-xs uppercase font-extrabold tracking-widest text-[#666666] mr-2">
-              GESER GALERI
+              {lang === 'id' ? 'GESER GALERI' : 'SCROLL GALLERY'}
             </span>
             <button
               onClick={() => scroll('left')}
@@ -117,7 +119,9 @@ export function SectionCredentials() {
                 {/* Meta */}
                 <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#666666] mb-1.5">
                   <span className="text-[#FF4D00] font-black">
-                    {item.type === 'certification' ? 'SERTIFIKASI' : 'PRESTASI'}
+                    {item.type === 'certification'
+                      ? (lang === 'id' ? 'SERTIFIKASI' : 'CERTIFICATION')
+                      : (lang === 'id' ? 'PRESTASI' : 'ACHIEVEMENT')}
                   </span>
                   <span>{item.date[lang]}</span>
                 </div>
@@ -132,8 +136,10 @@ export function SectionCredentials() {
               </div>
 
               <div className="mt-6 pt-3 border-t border-[#111111]/10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#888888]">
-                <span>DOC REF: #{String(idx + 1).padStart(2, '0')}</span>
-                <span className="text-[#111111] group-hover:text-[#FF4D00]">KLIK DETAIL →</span>
+                <span>#{String(idx + 1).padStart(2, '0')}</span>
+                <span className="text-[#111111] group-hover:text-[#FF4D00]">
+                  {lang === 'id' ? 'KLIK DETAIL →' : 'VIEW DETAIL →'}
+                </span>
               </div>
             </div>
           ))}

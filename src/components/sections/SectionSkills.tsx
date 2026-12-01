@@ -17,7 +17,9 @@ export function SectionSkills() {
           <div>
             <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#FF4D00] mb-2">
               <span>({translations.sections.skillsNumber})</span>
-              <span className="text-[#111111]">KOMPETENSI // TECHNICAL CAPABILITIES</span>
+              <span className="text-[#111111]">
+                {lang === 'id' ? 'KEMAMPUAN' : 'TECHNICAL CAPABILITIES'}
+              </span>
             </div>
             <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-black text-[#111111] uppercase tracking-tight">
               {translations.sections.skillsTitle[lang]}
@@ -36,7 +38,7 @@ export function SectionSkills() {
               {/* Cluster Category Label */}
               <div className="flex items-center gap-3 pb-2 border-b-2 border-[#111111]">
                 <span className="text-xs sm:text-sm font-black font-display text-[#FF4D00]">
-                  0{idx + 1} //
+                  {`0${idx + 1} //`}
                 </span>
                 <h3 className="font-display text-lg sm:text-2xl font-black text-[#111111] uppercase tracking-wider">
                   {cluster.name[lang]}

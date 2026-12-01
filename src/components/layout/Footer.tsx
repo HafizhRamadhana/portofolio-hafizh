@@ -7,7 +7,6 @@ import { ArrowUp, Download } from 'lucide-react';
 
 export function Footer() {
   const { lang } = useLanguage();
-  const { personal } = portfolioData;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -34,22 +33,22 @@ export function Footer() {
           {/* Kolom 2: Navigasi Cepat */}
           <div className="md:col-span-4 space-y-2">
             <p className="text-xs uppercase font-black tracking-widest text-[#FF4D00] mb-3">
-              // NAVIGASI
+              {lang === 'id' ? '// NAVIGASI' : '// NAVIGATION'}
             </p>
             <div className="grid grid-cols-2 gap-2 font-bold uppercase tracking-wider text-[11px] text-[#CCCCCC]">
-              <a href="#tentang" className="hover:text-[#FF4D00] transition-colors">01 Tentang</a>
-              <a href="#perjalanan" className="hover:text-[#FF4D00] transition-colors">02 Perjalanan</a>
-              <a href="#proyek" className="hover:text-[#FF4D00] transition-colors">03 Proyek</a>
-              <a href="#keahlian" className="hover:text-[#FF4D00] transition-colors">04 Keahlian</a>
-              <a href="#sertifikat" className="hover:text-[#FF4D00] transition-colors">05 Sertifikat</a>
-              <a href="#kontak" className="hover:text-[#FF4D00] transition-colors">06 Kontak</a>
+              <a href="#tentang" className="hover:text-[#FF4D00] transition-colors">01 {portfolioData.translations.nav.about[lang]}</a>
+              <a href="#perjalanan" className="hover:text-[#FF4D00] transition-colors">02 {portfolioData.translations.nav.journey[lang]}</a>
+              <a href="#proyek" className="hover:text-[#FF4D00] transition-colors">03 {portfolioData.translations.nav.projects[lang]}</a>
+              <a href="#keahlian" className="hover:text-[#FF4D00] transition-colors">04 {portfolioData.translations.nav.skills[lang]}</a>
+              <a href="#sertifikat" className="hover:text-[#FF4D00] transition-colors">05 {portfolioData.translations.nav.credentials[lang]}</a>
+              <a href="#kontak" className="hover:text-[#FF4D00] transition-colors">06 {portfolioData.translations.nav.contact[lang]}</a>
             </div>
           </div>
 
           {/* Kolom 3: Dokumen CV */}
           <div className="md:col-span-3 space-y-3">
             <p className="text-xs uppercase font-black tracking-widest text-[#FF4D00] mb-3">
-              // RESUME LENGKAP
+              {lang === 'id' ? '// RESUME LENGKAP' : '// FULL RESUME'}
             </p>
             <a
               href="/cv.pdf"

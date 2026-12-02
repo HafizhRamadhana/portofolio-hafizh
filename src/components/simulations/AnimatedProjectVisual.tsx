@@ -70,6 +70,305 @@ export function AnimatedProjectVisual({
   const stepLabel = STEP_LABELS[type][lang][activeStep] ?? '';
   const animateMotion = isPlaying && !reducedMotion;
 
+  // Dedicated architectural animated SVG for Smart Parking (smooth car entry, slot detection, and board update)
+  if (type === 'smart-parking') {
+    const isEntering = activeStep === 0;
+    const isDetected = activeStep === 1;
+    const isOccupied = activeStep === 2;
+
+    const carTranslateY = isEntering ? 565 : 224;
+
+    return (
+      <div className="relative overflow-hidden aspect-[16/9] border border-[#111111]/20 shadow-md bg-[#F4F1EA]">
+        <svg
+          viewBox="0 0 1600 900"
+          className="w-full h-full block"
+          role="img"
+          aria-label={alt}
+        >
+          {/* Warm cream paper background */}
+          <rect width="1600" height="900" fill="#F4F1EA" />
+
+          {/* Driveway Lane */}
+          <rect x="70" y="565" width="940" height="235" fill="#EAE6DC" />
+          <line x1="70" y1="565" x2="1010" y2="565" stroke="#111111" strokeWidth="4" />
+          <line x1="70" y1="800" x2="1010" y2="800" stroke="#111111" strokeWidth="4" />
+          <line
+            x1="100"
+            y1="682"
+            x2="980"
+            y2="682"
+            stroke="#111111"
+            strokeWidth="3"
+            strokeDasharray="28 22"
+            strokeOpacity="0.3"
+          />
+
+          {/* Entry Arrow Guide Path into Bay A-01 */}
+          <path
+            d="M 280 770 L 280 510"
+            fill="none"
+            stroke={isEntering ? '#FF4D00' : '#111111'}
+            strokeOpacity={isEntering ? 1 : 0.18}
+            strokeWidth="6"
+            strokeLinecap="round"
+            strokeDasharray="20 16"
+            className={isEntering && animateMotion ? 'animate-dash-flow' : ''}
+          />
+
+          {/* 3 Clean Parking Bays */}
+          {/* Bay A-01 (Target) */}
+          <rect
+            x="160"
+            y="165"
+            width="240"
+            height="355"
+            fill="#FFFFFF"
+            stroke={isOccupied || isDetected ? '#FF4D00' : '#111111'}
+            strokeWidth={isOccupied || isDetected ? '6' : '4'}
+          />
+          {/* Bay A-02 */}
+          <rect x="430" y="165" width="240" height="355" fill="#FFFFFF" stroke="#111111" strokeWidth="4" />
+          {/* Bay A-03 */}
+          <rect x="700" y="165" width="240" height="355" fill="#FFFFFF" stroke="#111111" strokeWidth="4" />
+
+          {/* Slot Status Top Pillars */}
+          <g>
+            <rect
+              x="215"
+              y="102"
+              width="130"
+              height="42"
+              fill={isOccupied ? '#FF4D00' : isDetected ? '#FF4D00' : '#111111'}
+            />
+            <text
+              x="280"
+              y="130"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontSize="22"
+              fontWeight="900"
+              fontFamily="sans-serif"
+            >
+              A-01
+            </text>
+
+            <rect x="485" y="102" width="130" height="42" fill="#111111" />
+            <text
+              x="550"
+              y="130"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontSize="22"
+              fontWeight="900"
+              fontFamily="sans-serif"
+            >
+              A-02
+            </text>
+
+            <rect x="755" y="102" width="130" height="42" fill="#111111" />
+            <text
+              x="820"
+              y="130"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontSize="22"
+              fontWeight="900"
+              fontFamily="sans-serif"
+            >
+              A-03
+            </text>
+          </g>
+
+          {/* Slot Detection Floor Nodes */}
+          <circle
+            cx="280"
+            cy="342"
+            r="22"
+            fill={isDetected ? '#FF4D00' : 'none'}
+            fillOpacity={isDetected ? '0.25' : '0'}
+            stroke={isDetected || isOccupied ? '#FF4D00' : '#111111'}
+            strokeOpacity={isDetected || isOccupied ? '1' : '0.35'}
+            strokeWidth="4"
+          />
+          {isDetected && (
+            <circle
+              cx="280"
+              cy="342"
+              r="52"
+              fill="none"
+              stroke="#FF4D00"
+              strokeWidth="5"
+              className={animateMotion ? 'animate-ping' : ''}
+              style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+            />
+          )}
+
+          <circle cx="550" cy="342" r="18" fill="none" stroke="#111111" strokeOpacity="0.3" strokeWidth="3" />
+          <circle cx="820" cy="342" r="18" fill="none" stroke="#111111" strokeOpacity="0.3" strokeWidth="3" />
+
+          {/* Moving Car Silhouette (slides smoothly from driveway into Bay A-01) */}
+          <g transform="translate(222, 0)">
+            <g
+              style={{
+                transform: `translateY(${carTranslateY}px)`,
+                transition: reducedMotion ? 'none' : 'transform 1000ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            >
+              {/* Soft shadow */}
+              <rect x="6" y="8" width="116" height="236" rx="28" fill="#111111" fillOpacity="0.12" />
+              {/* Car Body */}
+              <rect x="0" y="0" width="116" height="236" rx="28" fill="#111111" />
+              {/* Windshield */}
+              <rect x="14" y="54" width="88" height="46" rx="10" fill="#F4F1EA" />
+              {/* Roof */}
+              <rect x="18" y="110" width="80" height="58" rx="6" fill="#2A2A2A" />
+              {/* Rear Window */}
+              <rect x="16" y="178" width="84" height="30" rx="8" fill="#F4F1EA" />
+              {/* Headlights */}
+              <rect x="16" y="8" width="22" height="8" rx="3" fill="#FF4D00" />
+              <rect x="78" y="8" width="22" height="8" rx="3" fill="#FF4D00" />
+            </g>
+          </g>
+
+          {/* Connection Wire from Slots to Display Panel */}
+          <path
+            d="M 940 342 L 1075 342"
+            fill="none"
+            stroke={isOccupied ? '#FF4D00' : '#111111'}
+            strokeOpacity={isOccupied ? '1' : '0.25'}
+            strokeWidth="5"
+            strokeDasharray={isOccupied ? '18 12' : 'none'}
+            className={isOccupied && animateMotion ? 'animate-dash-flow' : ''}
+          />
+
+          {/* Right Panel: Live Parking Status Board */}
+          <g>
+            <rect x="1075" y="165" width="445" height="635" fill="#FFFFFF" stroke="#111111" strokeWidth="5" />
+            <rect x="1075" y="165" width="445" height="74" fill="#111111" />
+            <text
+              x="1297"
+              y="211"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontSize="24"
+              fontWeight="900"
+              letterSpacing="2"
+              fontFamily="sans-serif"
+            >
+              {lang === 'id' ? 'STATUS SLOT PARKIR' : 'PARKING SLOT STATUS'}
+            </text>
+
+            {/* Row A-01 */}
+            <rect
+              x="1115"
+              y="280"
+              width="365"
+              height="96"
+              fill={isOccupied ? '#FF4D00' : isDetected ? '#111111' : '#F4F1EA'}
+              stroke="#111111"
+              strokeWidth="3"
+            />
+            <text
+              x="1145"
+              y="338"
+              fill={isOccupied || isDetected ? '#FFFFFF' : '#111111'}
+              fontSize="30"
+              fontWeight="900"
+              fontFamily="sans-serif"
+            >
+              A-01
+            </text>
+            <text
+              x="1450"
+              y="336"
+              textAnchor="end"
+              fill={isOccupied || isDetected ? '#FFFFFF' : '#666666'}
+              fontSize="22"
+              fontWeight="800"
+              fontFamily="sans-serif"
+            >
+              {isOccupied
+                ? lang === 'id'
+                  ? 'TERISI'
+                  : 'OCCUPIED'
+                : isDetected
+                ? lang === 'id'
+                  ? 'TERDETEKSI'
+                  : 'DETECTED'
+                : lang === 'id'
+                ? 'KOSONG'
+                : 'VACANT'}
+            </text>
+
+            {/* Row A-02 */}
+            <rect x="1115" y="405" width="365" height="96" fill="#F4F1EA" stroke="#111111" strokeWidth="3" />
+            <text x="1145" y="463" fill="#111111" fontSize="30" fontWeight="900" fontFamily="sans-serif">
+              A-02
+            </text>
+            <text
+              x="1450"
+              y="461"
+              textAnchor="end"
+              fill="#666666"
+              fontSize="22"
+              fontWeight="800"
+              fontFamily="sans-serif"
+            >
+              {lang === 'id' ? 'KOSONG' : 'VACANT'}
+            </text>
+
+            {/* Row A-03 */}
+            <rect x="1115" y="530" width="365" height="96" fill="#F4F1EA" stroke="#111111" strokeWidth="3" />
+            <text x="1145" y="588" fill="#111111" fontSize="30" fontWeight="900" fontFamily="sans-serif">
+              A-03
+            </text>
+            <text
+              x="1450"
+              y="586"
+              textAnchor="end"
+              fill="#666666"
+              fontSize="22"
+              fontWeight="800"
+              fontFamily="sans-serif"
+            >
+              {lang === 'id' ? 'KOSONG' : 'VACANT'}
+            </text>
+
+            {/* Counter Footer */}
+            <line x1="1115" y1="665" x2="1480" y2="665" stroke="#111111" strokeOpacity="0.2" strokeWidth="3" />
+            <text x="1115" y="730" fill="#666666" fontSize="22" fontWeight="800" fontFamily="sans-serif">
+              {lang === 'id' ? 'SLOT KOSONG' : 'VACANT SLOTS'}
+            </text>
+            <text
+              x="1480"
+              y="732"
+              textAnchor="end"
+              fill="#FF4D00"
+              fontSize="38"
+              fontWeight="900"
+              fontFamily="sans-serif"
+            >
+              {isOccupied ? '2 / 3' : '3 / 3'}
+            </text>
+          </g>
+        </svg>
+
+        {/* Synced Step Indicator Pill */}
+        <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+          <span className="px-2.5 py-1 bg-[#111111]/90 text-white text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
+            <span
+              className={`w-2 h-2 bg-[#FF4D00] inline-block shrink-0 ${
+                animateMotion ? 'animate-pulse' : ''
+              }`}
+            />
+            <span>{`0${activeStep + 1} // ${stepLabel}`}</span>
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative overflow-hidden aspect-[16/9] border border-[#111111]/20 shadow-md bg-[#F4F1EA]">
       {/* Base 16:9 Illustration with gentle motion synced to playback */}
@@ -355,61 +654,6 @@ export function AnimatedProjectVisual({
           </>
         )}
 
-        {type === 'smart-parking' && (
-          <>
-            {/* Step 0: Vehicle entering path */}
-            {activeStep === 0 && (
-              <path
-                d="M 300 660 L 455 550 L 635 425"
-                fill="none"
-                stroke="#FF4D00"
-                strokeWidth="7"
-                strokeLinecap="round"
-                strokeDasharray="24 16"
-                className={animateMotion ? 'animate-dash-flow' : ''}
-              />
-            )}
-            {/* Step 1: Slot detection radar */}
-            {activeStep === 1 && (
-              <g>
-                <circle
-                  cx="415"
-                  cy="615"
-                  r="58"
-                  fill="none"
-                  stroke="#FF4D00"
-                  strokeWidth="6"
-                  className={animateMotion ? 'animate-ping' : ''}
-                  style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-                />
-                <circle cx="415" cy="615" r="22" fill="#FF4D00" fillOpacity="0.6" />
-              </g>
-            )}
-            {/* Step 2: Slot status indicator diamond & bay highlight */}
-            {activeStep === 2 && (
-              <g>
-                <circle
-                  cx="808"
-                  cy="145"
-                  r="56"
-                  fill="none"
-                  stroke="#FF4D00"
-                  strokeWidth="6"
-                  className={animateMotion ? 'animate-ping' : ''}
-                  style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-                />
-                <polygon
-                  points="440,510 685,335 835,410 590,590"
-                  fill="#FF4D00"
-                  fillOpacity="0.16"
-                  stroke="#FF4D00"
-                  strokeWidth="5"
-                  className={animateMotion ? 'animate-pulse' : ''}
-                />
-              </g>
-            )}
-          </>
-        )}
       </svg>
 
       {/* Synced Step Indicator Pill */}

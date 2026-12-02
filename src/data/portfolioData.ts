@@ -327,7 +327,7 @@ export const portfolioData = {
         en: 'Design and testing of an IoT-based smart parking monitoring system to detect incoming vehicles and update parking slot status.',
       },
       technologies: ['IoT', 'Pengujian Sistem'],
-      image: '/proyek/proyek-smart-parking.jpg',
+      image: '/proyek/proyek-smart-parking.svg',
       simulationType: 'smart-parking',
     },
   ] as ProjectData[],

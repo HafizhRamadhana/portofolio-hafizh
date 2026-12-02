@@ -7,6 +7,7 @@ interface ImageWithFallbackProps {
   src: string;
   alt: string;
   className?: string;
+  imgClassName?: string;
   aspectRatio?: string;
   category?: 'project' | 'certificate' | 'avatar';
   title?: string;
@@ -17,6 +18,7 @@ export function ImageWithFallback({
   src,
   alt,
   className = '',
+  imgClassName = 'object-cover',
   aspectRatio = 'aspect-[16/10]',
   category = 'project',
   title,
@@ -67,7 +69,7 @@ export function ImageWithFallback({
       <img
         src={src}
         alt={alt}
-        className="w-full h-full object-cover transition-transform duration-500 hover:scale-102"
+        className={`w-full h-full transition-transform duration-500 hover:scale-102 ${imgClassName}`}
         onError={() => setHasError(true)}
         loading="lazy"
       />

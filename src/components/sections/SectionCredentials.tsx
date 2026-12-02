@@ -96,7 +96,7 @@ export function SectionCredentials() {
             >
               <div>
                 {/* Image Frame */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE6DC] mb-4 border border-[#111111]/10">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-white mb-4 border border-[#111111]/10">
                   <ImageWithFallback
                     src={item.image}
                     alt={item.title[lang]}
@@ -104,7 +104,8 @@ export function SectionCredentials() {
                     title={item.title[lang]}
                     issuer={item.issuer}
                     aspectRatio="aspect-[4/3]"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full"
+                    imgClassName="object-contain p-1 group-hover:scale-105"
                   />
 
                   {/* Hover Overlay */}
@@ -195,7 +196,7 @@ export function SectionCredentials() {
             </div>
 
             {/* Image Preview */}
-            <div className="w-full bg-[#EAE6DC] border border-[#111111]/20 overflow-hidden">
+            <div className="w-full bg-white border border-[#111111]/20 overflow-hidden max-h-[62vh]">
               <ImageWithFallback
                 src={selectedItem.image}
                 alt={selectedItem.title[lang]}
@@ -203,7 +204,8 @@ export function SectionCredentials() {
                 title={selectedItem.title[lang]}
                 issuer={selectedItem.issuer}
                 aspectRatio="aspect-[16/10]"
-                className="w-full h-full object-contain"
+                className="w-full h-full max-h-[62vh]"
+                imgClassName="object-contain p-2"
               />
             </div>
 

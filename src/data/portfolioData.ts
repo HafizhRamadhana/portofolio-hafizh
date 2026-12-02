@@ -414,6 +414,21 @@ export const portfolioData = {
 
   credentials: [
     {
+      id: 'cert-magang-pln-2025',
+      type: 'certification',
+      title: {
+        id: 'Sertifikat Praktek Kerja Lapangan / Magang',
+        en: 'Industrial Internship Certificate (Grade: Baik)',
+      },
+      issuer: 'PT PLN (Persero) UP2D Aceh',
+      date: { id: 'Agustus 2025', en: 'August 2025' },
+      image: '/sertifikat/sertifikat-magang-pln-2025.jpg',
+      description: {
+        id: 'Sertifikat penyelesaian Praktek Kerja Lapangan / Magang di PT PLN (Persero) Unit Pelaksana Pengatur Distribusi Aceh (3 Februari – 31 Juli 2025) dengan nilai Baik.',
+        en: 'Completion certificate for Industrial Internship at PT PLN (Persero) UP2D Aceh (Feb 3 – Jul 31, 2025) with Good grade.',
+      },
+    },
+    {
       id: 'cert-bnsp-content-creator',
       type: 'certification',
       title: {
@@ -424,8 +439,53 @@ export const portfolioData = {
       date: { id: 'Desember 2024', en: 'December 2024' },
       image: '/sertifikat/sertifikat-bnsp-content-creator.jpg',
       description: {
-        id: 'Sertifikasi kompetensi resmi berstandar nasional BNSP yang diselenggarakan melalui program pengembangan Bank Indonesia.',
-        en: 'National competency standard certification accredited by BNSP through Bank Indonesia talent development initiative.',
+        id: 'Sertifikasi kompetensi resmi berstandar nasional BNSP bidang Pembuatan Video Content Creator (No. 74149 3521 0 0002018 2024).',
+        en: 'National competency standard certification accredited by BNSP in Video Content Creation (No. 74149 3521 0 0002018 2024).',
+      },
+    },
+    {
+      id: 'cert-toefl-pnl-2026',
+      type: 'certification',
+      title: {
+        id: 'Certificate of Achievement — English Proficiency Test (TOEFL)',
+        en: 'Certificate of Achievement — English Proficiency Test (TOEFL)',
+      },
+      issuer: 'Language Centre Politeknik Negeri Lhokseumawe',
+      date: { id: 'Juni 2026', en: 'June 2026' },
+      image: '/sertifikat/sertifikat-toefl-pnl-2026.jpg',
+      description: {
+        id: 'Sertifikat tes kemampuan bahasa Inggris (TOEFL Test) Politeknik Negeri Lhokseumawe dengan Total Score 400.',
+        en: 'English Proficiency Test (TOEFL Test) certificate issued by Politeknik Negeri Lhokseumawe Language Centre with Total Score 400.',
+      },
+    },
+    {
+      id: 'cert-softskill-pnl',
+      type: 'certification',
+      title: {
+        id: 'Softskill Training & Character Building (Grade: Excellent)',
+        en: 'Softskill Training & Character Building (Grade: Excellent)',
+      },
+      issuer: 'Politeknik Negeri Lhokseumawe',
+      date: { id: 'Juli 2026', en: 'July 2026' },
+      image: '/sertifikat/softskill-training-pnl.jpg',
+      description: {
+        id: 'Pelatihan pembentukan karakter, Job Interview, Administrasi & CV, serta Psikotest dengan predikat Grade: EXCELLENT (20–27 Juli 2026).',
+        en: 'Softskill Training & Character Building covering Character Building, Job Interview, Administrative & CV, and Psychotest with Grade: EXCELLENT.',
+      },
+    },
+    {
+      id: 'cert-dicoding-aws-2024',
+      type: 'certification',
+      title: {
+        id: 'Belajar Dasar Cloud dan Gen AI di AWS',
+        en: 'Cloud & Gen AI Basics on AWS',
+      },
+      issuer: 'Dicoding Indonesia',
+      date: { id: 'Juli 2024', en: 'July 2024' },
+      image: '/sertifikat/sertifikat-dicoding-aws-2024.jpg',
+      description: {
+        id: 'Sertifikat kompetensi kelulusan kelas Belajar Dasar Cloud dan Gen AI di AWS (ID Sertifikat: 81P2KLK1QXOY, total 13 jam pembelajaran).',
+        en: 'Competency certificate for completing Cloud and Gen AI Basics on AWS class at Dicoding Academy (ID: 81P2KLK1QXOY).',
       },
     },
     {
@@ -435,27 +495,27 @@ export const portfolioData = {
         id: 'Pelatihan Persiapan Karier',
         en: 'Career Preparation & Professional Development',
       },
-      issuer: 'Bank Indonesia',
+      issuer: 'Bank Indonesia x Belajarlagi',
       date: { id: 'Desember 2024', en: 'December 2024' },
       image: '/sertifikat/pelatihan-persiapan-karier-bi.jpg',
       description: {
-        id: 'Pelatihan intensif persiapan dunia profesional, etika kerja, dan pengembangan kapasitas diri oleh Bank Indonesia.',
-        en: 'Intensive corporate readiness, professional ethics, and capacity building workshop organized by Bank Indonesia.',
+        id: 'Sertifikat partisipasi Pelatihan Persiapan Karier dan Sertifikasi BNSP Content Creator Kantor Perwakilan Bank Indonesia Lhokseumawe.',
+        en: 'Certificate of participation in Career Preparation and BNSP Content Creator training hosted by Bank Indonesia Lhokseumawe.',
       },
     },
     {
-      id: 'cert-softskill-pnl',
+      id: 'cert-rakor-dpm-pnl-2024',
       type: 'certification',
       title: {
-        id: 'Softskill Training & Character Building',
-        en: 'Softskill Training & Character Building',
+        id: 'Ketua Pelaksana Rapat Koordinasi I DPM PNL',
+        en: 'Chief Organizing Committee — Coordination Meeting I DPM PNL',
       },
-      issuer: 'Politeknik Negeri Lhokseumawe',
-      date: { id: 'Juli 2026', en: 'July 2026' },
-      image: '/sertifikat/softskill-training-pnl.jpg',
+      issuer: 'Dewan Perwakilan Mahasiswa (DPM) Politeknik Negeri Lhokseumawe',
+      date: { id: 'Mei 2024', en: 'May 2024' },
+      image: '/sertifikat/sertifikat-rakor-dpm-pnl-2024.jpg',
       description: {
-        id: 'Pelatihan pembentukan karakter, etika keprofesian, dan kesiapan operasional industri bagi calon sarjana terapan.',
-        en: 'Professional character building, ethical integrity, and industrial readiness program for graduating engineering technologists.',
+        id: 'Sertifikat sebagai Ketua Pelaksana Rapat Koordinasi I DPM Politeknik Negeri Lhokseumawe Periode 2023–2024 (10–12 Mei 2024).',
+        en: 'Certificate of service as Chief Organizing Committee for Coordination Meeting I of DPM Politeknik Negeri Lhokseumawe (May 10–12, 2024).',
       },
     },
     {
@@ -467,10 +527,10 @@ export const portfolioData = {
       },
       issuer: 'Himpunan Mahasiswa TIK Politeknik Negeri Lhokseumawe',
       date: { id: 'Desember 2023', en: 'December 2023' },
-      image: '/sertifikat/pelatihan-kepemimpinan-tik.jpg',
+      image: '/sertifikat/pelatihan-kepemimpinan-tik.png',
       description: {
-        id: 'Pelatihan pembinaan kepemimpinan dasar, manajemen organisasi, dan koordinasi tim teknis bidang TIK.',
-        en: 'Foundational leadership training, organizational governance, and technical teamwork alignment in ICT.',
+        id: 'Sertifikat peserta Pelatihan Dasar Kepemimpinan Terpadu Teknologi Informasi dan Komputer 2023 (02 Desember 2023).',
+        en: 'Participant certificate in Integrated Leadership Foundation Training in ICT 2023 (December 2, 2023).',
       },
     },
     {
@@ -484,8 +544,8 @@ export const portfolioData = {
       date: { id: 'November 2019', en: 'November 2019' },
       image: '/sertifikat/prestasi-kempo-aceh-2019.jpg',
       description: {
-        id: 'Penghargaan medali perak pada kejuaraan bela diri Shorinji Kempo tingkat provinsi Aceh yang diselenggarakan Pemerintah Aceh.',
-        en: 'Silver medal accolade in the Aceh provincial Shorinji Kempo championship organized by the Government of Aceh.',
+        id: 'Piagam penghargaan Kejuaraan Nasional Shorinji Kempo Antar Kab/Kota Pemerintah Aceh Tahun 2019 (26 Nov – 1 Des 2019).',
+        en: 'Certificate of participation and silver medal accolade in the Aceh Shorinji Kempo Championship 2019.',
       },
     },
     {
@@ -514,8 +574,8 @@ export const portfolioData = {
       date: { id: 'Maret 2019', en: 'March 2019' },
       image: '/sertifikat/prestasi-kempo-dojo-2019.jpg',
       description: {
-        id: 'Juara pertama kejuaraan Shorinji Kempo antar dojo se-Kabupaten Bireuen.',
-        en: 'First place gold award in the inter-dojo Shorinji Kempo championship in Bireuen Regency.',
+        id: 'Piagam penghargaan Kejuaraan Shorinji Kempo Antar Dojo se-Kabupaten Bireuen di SMP Negeri 1 Bireuen (30–31 Maret 2019).',
+        en: 'Certificate from the Inter-Dojo Shorinji Kempo Championship in Bireuen Regency (March 30–31, 2019).',
       },
     },
   ] as CredentialItem[],

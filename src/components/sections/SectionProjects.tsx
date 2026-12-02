@@ -158,14 +158,27 @@ export function SectionProjects() {
                           {lang === 'id' ? '// TEKNOLOGI:' : '// TECHNOLOGIES:'}
                         </p>
                         <div className="flex flex-wrap gap-2">
-                          {project.technologies.map((t, tIdx) => (
-                            <span
-                              key={tIdx}
-                              className="px-3 py-1 bg-[#111111] text-white text-xs font-bold uppercase tracking-wider"
-                            >
-                              {t}
-                            </span>
-                          ))}
+                          {project.technologies.map((t, tIdx) => {
+                            const techLogo = portfolioData.techLogos[t];
+                            return (
+                              <span
+                                key={tIdx}
+                                className="px-3 py-1 bg-[#111111] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2"
+                              >
+                                {techLogo && (
+                                  <span className="w-4 h-4 bg-white p-0.5 inline-flex items-center justify-center shrink-0">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                      src={techLogo.src}
+                                      alt={techLogo.alt}
+                                      className="w-full h-full object-contain"
+                                    />
+                                  </span>
+                                )}
+                                <span>{t}</span>
+                              </span>
+                            );
+                          })}
                         </div>
                       </div>
 

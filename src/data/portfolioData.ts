@@ -19,6 +19,7 @@ export interface TimelineItem {
   period: string;
   title: { id: string; en: string };
   institution: string;
+  logo?: string;
   location: string;
   role?: { id: string; en: string };
   description?: { id: string; en: string };
@@ -38,6 +39,7 @@ export interface CredentialItem {
   type: 'certification' | 'achievement';
   title: { id: string; en: string };
   issuer: string;
+  logo?: string;
   date: { id: string; en: string };
   image: string;
   description?: { id: string; en: string };
@@ -72,6 +74,7 @@ export const portfolioData = {
 
   marqueeItems: [
     'JARINGAN KOMPUTER',
+    'TEKNIK KOMPUTER',
     'CISCO PACKET TRACER',
     'PENGUJIAN & TROUBLESHOOTING SISTEM',
     'INTERNET OF THINGS (IOT)',
@@ -330,10 +333,27 @@ export const portfolioData = {
   ] as ProjectData[],
 
   skillLogos: {
-    'Microsoft Word': '/logos/microsoft-word.svg',
-    'Microsoft PowerPoint': '/logos/microsoft-powerpoint.svg',
-    'Microsoft Excel': '/logos/microsoft-excel.svg',
-  } as Record<string, string>,
+    'Cisco Packet Tracer': [{ src: '/logos/cisco.svg', alt: 'Logo Cisco' }],
+    'Flutter & Dart': [
+      { src: '/logos/flutter.svg', alt: 'Logo Flutter' },
+      { src: '/logos/dart.svg', alt: 'Logo Dart' },
+    ],
+    'Android Development': [{ src: '/logos/android.svg', alt: 'Logo Android' }],
+    'Firebase & Cloud Firestore': [{ src: '/logos/firebase.svg', alt: 'Logo Firebase' }],
+    'Microsoft Word': [{ src: '/logos/microsoft-word.svg', alt: 'Logo Microsoft Word' }],
+    'Microsoft PowerPoint': [{ src: '/logos/microsoft-powerpoint.svg', alt: 'Logo Microsoft PowerPoint' }],
+    'Microsoft Excel': [{ src: '/logos/microsoft-excel.svg', alt: 'Logo Microsoft Excel' }],
+  } as Record<string, Array<{ src: string; alt: string }>>,
+
+  techLogos: {
+    Cisco: { src: '/logos/cisco.svg', alt: 'Logo Cisco' },
+    'Cisco Packet Tracer': { src: '/logos/cisco.svg', alt: 'Logo Cisco' },
+    'Firebase Authentication': { src: '/logos/firebase.svg', alt: 'Logo Firebase' },
+    'Cloud Firestore': { src: '/logos/firebase.svg', alt: 'Logo Firebase' },
+    Flutter: { src: '/logos/flutter.svg', alt: 'Logo Flutter' },
+    Dart: { src: '/logos/dart.svg', alt: 'Logo Dart' },
+    Android: { src: '/logos/android.svg', alt: 'Logo Android' },
+  } as Record<string, { src: string; alt: string }>,
 
   skillsByCategory: [
     {
@@ -342,6 +362,7 @@ export const portfolioData = {
       iconName: 'Network',
       skills: [
         'Jaringan Komputer',
+        'Teknik Komputer',
         'Cisco Packet Tracer',
         'Pengujian & Troubleshooting Sistem',
       ],

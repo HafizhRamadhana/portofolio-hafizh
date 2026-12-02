@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { portfolioData } from '@/data/portfolioData';
-import { Send, ArrowUpRight, Phone, Mail, MapPin } from 'lucide-react';
+import { Send, ArrowUpRight, MapPin } from 'lucide-react';
 
 export function SectionContact() {
   const { lang } = useLanguage();
@@ -77,8 +77,13 @@ export function SectionContact() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-[#111111] border border-white/20 group-hover:bg-white text-white group-hover:text-[#FF4D00] flex items-center justify-center transition-colors">
-                      <Phone className="w-5 h-5" />
+                    <div className="w-11 h-11 bg-white border border-white/20 p-2 flex items-center justify-center shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/logos/whatsapp.svg"
+                        alt="Logo WhatsApp"
+                        className="w-full h-full object-contain"
+                      />
                     </div>
                     <div>
                       <p className="text-[10px] uppercase font-bold text-[#888888] group-hover:text-white">
@@ -100,8 +105,13 @@ export function SectionContact() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-[#111111] border border-white/20 group-hover:bg-white text-white group-hover:text-[#FF4D00] flex items-center justify-center transition-colors">
-                      <Mail className="w-5 h-5" />
+                    <div className="w-11 h-11 bg-white border border-white/20 p-2 flex items-center justify-center shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/logos/gmail.svg"
+                        alt="Logo Gmail"
+                        className="w-full h-full object-contain"
+                      />
                     </div>
                     <div>
                       <p className="text-[10px] uppercase font-bold text-[#888888] group-hover:text-white">

@@ -16,7 +16,7 @@ interface ProjectWorkflowSimProps {
   renderStage: (activeStep: number, reducedMotion: boolean) => React.ReactNode;
 }
 
-const STEP_DURATION_MS = 1600; // 3 steps x 1.6s = 4.8s total
+const STEP_DELAYS_MS = [1500, 1500, 2000]; // Total 5.0s loop cycle
 
 function subscribeReducedMotion(callback: () => void) {
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,23 +60,23 @@ export function ProjectWorkflowSim({
       ([entry]) => {
         setIsVisible(entry.isIntersecting);
       },
-      { threshold: 0.25 }
+      { threshold: 0.1 }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const isAtEnd = activeStep >= steps.length - 1;
-  const isActivelyPlaying = isPlaying && !isAtEnd && !reducedMotion;
+  const isActivelyPlaying = isPlaying && !reducedMotion;
   const shouldTick = isVisible && isActivelyPlaying;
 
   useEffect(() => {
     if (!shouldTick) return;
 
+    const delay = STEP_DELAYS_MS[activeStep] ?? 1600;
     const timer = window.setTimeout(() => {
-      setActiveStep((prev) => Math.min(prev + 1, steps.length - 1));
-    }, STEP_DURATION_MS);
+      setActiveStep((prev) => (prev + 1) % steps.length);
+    }, delay);
 
     return () => window.clearTimeout(timer);
   }, [shouldTick, activeStep, steps.length]);
@@ -84,14 +84,7 @@ export function ProjectWorkflowSim({
   const handlePlayPause = () => {
     if (reducedMotion) return;
     setManualStep(null);
-    if (isActivelyPlaying) {
-      setIsPlaying(false);
-    } else {
-      if (isAtEnd) {
-        setActiveStep(0);
-      }
-      setIsPlaying(true);
-    }
+    setIsPlaying((prev) => !prev);
   };
 
   const handleReplay = () => {

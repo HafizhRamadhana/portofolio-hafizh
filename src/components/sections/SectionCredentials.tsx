@@ -130,9 +130,25 @@ export function SectionCredentials() {
                   {item.title[lang]}
                 </h3>
 
-                <p className="text-xs font-semibold text-[#555555] mt-1.5 line-clamp-1">
-                  {item.issuer}
-                </p>
+                <div className="flex items-center gap-2 mt-1.5">
+                  {item.logo && (
+                    <div className="w-6 h-6 bg-white border border-[#111111]/10 p-0.5 flex items-center justify-center shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.logo}
+                        alt={`Logo ${item.issuer}`}
+                        className="w-full h-full object-contain"
+                        onError={(e) => {
+                          const parent = e.currentTarget.parentElement;
+                          if (parent) parent.style.display = 'none';
+                        }}
+                      />
+                    </div>
+                  )}
+                  <p className="text-xs font-semibold text-[#555555] line-clamp-1">
+                    {item.issuer}
+                  </p>
+                </div>
               </div>
 
               <div className="mt-6 pt-3 border-t border-[#111111]/10 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#888888]">

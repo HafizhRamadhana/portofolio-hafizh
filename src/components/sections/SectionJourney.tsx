@@ -82,7 +82,21 @@ export function SectionJourney() {
 
                 {/* Kolom 2: Institusi & Posisi */}
                 <div className="lg:col-span-4 space-y-2">
-                  <h3 className="font-display text-2xl sm:text-3xl font-black text-white uppercase tracking-wide group-hover:text-[#FF4D00] transition-colors leading-tight">
+                  {item.logo && (
+                    <div className="w-11 h-11 bg-white p-1.5 inline-flex items-center justify-center mb-1">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.logo}
+                        alt={`Logo ${item.institution}`}
+                        className="w-full h-full object-contain"
+                        onError={(e) => {
+                          const parent = e.currentTarget.parentElement;
+                          if (parent) parent.style.display = 'none';
+                        }}
+                      />
+                    </div>
+                  )}
+                  <h3 className="font-display text-2xl sm:text-3xl font-black text-white uppercase tracking-tight group-hover:text-[#FF4D00] transition-colors leading-tight">
                     {item.title[lang]}
                   </h3>
                   <p className="text-base font-bold text-[#E5E5E5]">

@@ -48,20 +48,29 @@ export function SectionSkills() {
               {/* Giant Skills List */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3 pt-2">
                 {cluster.skills.map((skill, sIdx) => {
-                  const logoSrc = skillLogos[skill];
+                  const logos = skillLogos[skill] || [];
                   return (
                     <div
                       key={sIdx}
                       className="group py-2.5 border-b border-[#111111]/10 flex items-center justify-between gap-3 transition-colors"
                     >
                       <div className="flex items-center gap-3 sm:gap-4 min-w-0 group-hover:translate-x-2 transition-transform duration-200">
-                        {logoSrc && (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={logoSrc}
-                            alt={`Logo ${skill}`}
-                            className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 object-contain"
-                          />
+                        {logos.length > 0 && (
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            {logos.map((logo, lIdx) => (
+                              <div
+                                key={lIdx}
+                                className="w-8 h-8 sm:w-9 sm:h-9 bg-white border border-[#111111]/10 p-1.5 flex items-center justify-center shrink-0"
+                              >
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={logo.src}
+                                  alt={logo.alt}
+                                  className="w-full h-full object-contain"
+                                />
+                              </div>
+                            ))}
+                          </div>
                         )}
                         <span className="font-display text-xl sm:text-3xl lg:text-4xl font-black text-[#222222] group-hover:text-[#FF4D00] transition-colors duration-200 uppercase tracking-tight leading-none truncate">
                           {skill}

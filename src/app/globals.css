@@ -70,3 +70,13 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #FF4D00;
 }
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -84;
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.2s linear infinite;
+}

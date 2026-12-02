@@ -4,7 +4,12 @@ import React from 'react';
 import { Trash2 } from 'lucide-react';
 import { ProjectWorkflowSim } from './ProjectWorkflowSim';
 
-export function SmartTrashSim({ lang }: { lang: 'id' | 'en' }) {
+interface SimSyncProps {
+  lang: 'id' | 'en';
+  onSyncChange?: (state: { activeStep: number; isPlaying: boolean; reducedMotion: boolean }) => void;
+}
+
+export function SmartTrashSim({ lang, onSyncChange }: SimSyncProps) {
   const steps: [
     { title: string; caption: string },
     { title: string; caption: string },
@@ -48,6 +53,7 @@ export function SmartTrashSim({ lang }: { lang: 'id' | 'en' }) {
       title={lang === 'id' ? 'ALUR SMART TRASH BIN IOT' : 'IOT SMART TRASH BIN FLOW'}
       icon={<Trash2 className="w-4 h-4" />}
       steps={steps}
+      onSyncChange={onSyncChange}
       renderStage={(step, reducedMotion) => {
         const level = fillLevels[step] ?? 100;
         const isFull = step === 2;

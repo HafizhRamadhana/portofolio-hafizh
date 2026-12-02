@@ -1,15 +1,124 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { portfolioData, ProjectData } from '@/data/portfolioData';
-import { ImageWithFallback } from '@/components/common/ImageWithFallback';
+import { AnimatedProjectVisual } from '@/components/simulations/AnimatedProjectVisual';
 import { NfcAttendanceSim } from '@/components/simulations/NfcAttendanceSim';
 import { ScadaTemperatureSim } from '@/components/simulations/ScadaTemperatureSim';
 import { SmartTrashSim } from '@/components/simulations/SmartTrashSim';
 import { AirQualitySim } from '@/components/simulations/AirQualitySim';
 import { SmartParkingSim } from '@/components/simulations/SmartParkingSim';
 import { ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
+
+function ProjectExpandedContent({
+  project,
+  lang,
+}: {
+  project: ProjectData;
+  lang: 'id' | 'en';
+}) {
+  const [syncState, setSyncState] = useState({
+    activeStep: 0,
+    isPlaying: true,
+    reducedMotion: false,
+  });
+
+  const handleSyncChange = useCallback(
+    (next: { activeStep: number; isPlaying: boolean; reducedMotion: boolean }) => {
+      setSyncState(next);
+    },
+    []
+  );
+
+  const renderSimulation = (type: ProjectData['simulationType']) => {
+    switch (type) {
+      case 'nfc-attendance':
+        return <NfcAttendanceSim lang={lang} onSyncChange={handleSyncChange} />;
+      case 'scada-temperature':
+        return <ScadaTemperatureSim lang={lang} onSyncChange={handleSyncChange} />;
+      case 'smart-trash':
+        return <SmartTrashSim lang={lang} onSyncChange={handleSyncChange} />;
+      case 'air-quality':
+        return <AirQualitySim lang={lang} onSyncChange={handleSyncChange} />;
+      case 'smart-parking':
+        return <SmartParkingSim lang={lang} onSyncChange={handleSyncChange} />;
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="mt-8 pt-8 border-t border-[#111111]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-in fade-in duration-300">
+      {/* Left: Project Specs & Animated Illustration */}
+      <div className="lg:col-span-6 space-y-6">
+        <div className="space-y-2">
+          <p className="text-xs uppercase tracking-widest text-[#FF4D00] font-black">
+            {lang === 'id' ? '// PERAN & TANGGUNG JAWAB:' : '// ROLE & RESPONSIBILITIES:'}
+          </p>
+          <p className="text-sm font-bold text-[#111111]">{project.role[lang]}</p>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-xs uppercase tracking-widest text-[#666666] font-black">
+            {lang === 'id' ? '// DESKRIPSI SISTEM:' : '// SYSTEM DESCRIPTION:'}
+          </p>
+          <p className="text-sm text-[#333333] leading-relaxed font-medium">
+            {project.description[lang]}
+          </p>
+        </div>
+
+        {/* Tech Stack List */}
+        <div className="space-y-2">
+          <p className="text-xs uppercase tracking-widest text-[#666666] font-black">
+            {lang === 'id' ? '// TEKNOLOGI:' : '// TECHNOLOGIES:'}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {project.technologies.map((t, tIdx) => {
+              const techLogo = portfolioData.techLogos[t];
+              return (
+                <span
+                  key={tIdx}
+                  className="px-3 py-1 bg-[#111111] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2"
+                >
+                  {techLogo && (
+                    <span className="w-4 h-4 bg-white p-0.5 inline-flex items-center justify-center shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={techLogo.src}
+                        alt={techLogo.alt}
+                        className="w-full h-full object-contain"
+                      />
+                    </span>
+                  )}
+                  <span>{t}</span>
+                </span>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Animated 16:9 Project Illustration Synced with Workflow */}
+        <div className="pt-2">
+          <AnimatedProjectVisual
+            src={project.image}
+            alt={project.title[lang]}
+            title={project.title[lang]}
+            issuer={project.type[lang]}
+            type={project.simulationType}
+            activeStep={syncState.activeStep}
+            isPlaying={syncState.isPlaying}
+            reducedMotion={syncState.reducedMotion}
+            lang={lang}
+          />
+        </div>
+      </div>
+
+      {/* Right: Interactive Simulation */}
+      <div className="lg:col-span-6">{renderSimulation(project.simulationType)}</div>
+    </div>
+  );
+}
 
 export function SectionProjects() {
   const { lang } = useLanguage();
@@ -20,23 +129,6 @@ export function SectionProjects() {
 
   const toggleExpand = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id));
-  };
-
-  const renderSimulation = (type: ProjectData['simulationType']) => {
-    switch (type) {
-      case 'nfc-attendance':
-        return <NfcAttendanceSim lang={lang} />;
-      case 'scada-temperature':
-        return <ScadaTemperatureSim lang={lang} />;
-      case 'smart-trash':
-        return <SmartTrashSim lang={lang} />;
-      case 'air-quality':
-        return <AirQualitySim lang={lang} />;
-      case 'smart-parking':
-        return <SmartParkingSim lang={lang} />;
-      default:
-        return null;
-    }
   };
 
   return (
@@ -129,80 +221,7 @@ export function SectionProjects() {
                 </div>
 
                 {/* Expanded Details & Live Interactive Simulation */}
-                {isExpanded && (
-                  <div className="mt-8 pt-8 border-t border-[#111111]/15 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-in fade-in duration-300">
-                    
-                    {/* Left: Project Specs & Description */}
-                    <div className="lg:col-span-6 space-y-6">
-                      <div className="space-y-2">
-                        <p className="text-xs uppercase tracking-widest text-[#FF4D00] font-black">
-                          {lang === 'id' ? '// PERAN & TANGGUNG JAWAB:' : '// ROLE & RESPONSIBILITIES:'}
-                        </p>
-                        <p className="text-sm font-bold text-[#111111]">
-                          {project.role[lang]}
-                        </p>
-                      </div>
-
-                      <div className="space-y-2">
-                        <p className="text-xs uppercase tracking-widest text-[#666666] font-black">
-                          {lang === 'id' ? '// DESKRIPSI SISTEM:' : '// SYSTEM DESCRIPTION:'}
-                        </p>
-                        <p className="text-sm text-[#333333] leading-relaxed font-medium">
-                          {project.description[lang]}
-                        </p>
-                      </div>
-
-                      {/* Tech Stack List */}
-                      <div className="space-y-2">
-                        <p className="text-xs uppercase tracking-widest text-[#666666] font-black">
-                          {lang === 'id' ? '// TEKNOLOGI:' : '// TECHNOLOGIES:'}
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {project.technologies.map((t, tIdx) => {
-                            const techLogo = portfolioData.techLogos[t];
-                            return (
-                              <span
-                                key={tIdx}
-                                className="px-3 py-1 bg-[#111111] text-white text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2"
-                              >
-                                {techLogo && (
-                                  <span className="w-4 h-4 bg-white p-0.5 inline-flex items-center justify-center shrink-0">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
-                                      src={techLogo.src}
-                                      alt={techLogo.alt}
-                                      className="w-full h-full object-contain"
-                                    />
-                                  </span>
-                                )}
-                                <span>{t}</span>
-                              </span>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Image Preview with Fallback */}
-                      <div className="pt-2">
-                        <ImageWithFallback
-                          src={project.image}
-                          alt={project.title[lang]}
-                          category="project"
-                          title={project.title[lang]}
-                          issuer={project.type[lang]}
-                          aspectRatio="aspect-[16/9]"
-                          className="border border-[#111111]/20 shadow-md"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Right: Interactive Simulation */}
-                    <div className="lg:col-span-6">
-                      {renderSimulation(project.simulationType)}
-                    </div>
-
-                  </div>
-                )}
+                {isExpanded && <ProjectExpandedContent project={project} lang={lang} />}
               </div>
             );
           })}

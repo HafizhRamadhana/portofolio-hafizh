@@ -4,7 +4,12 @@ import React from 'react';
 import { CreditCard, MapPin, Database, Smartphone } from 'lucide-react';
 import { ProjectWorkflowSim } from './ProjectWorkflowSim';
 
-export function NfcAttendanceSim({ lang }: { lang: 'id' | 'en' }) {
+interface SimSyncProps {
+  lang: 'id' | 'en';
+  onSyncChange?: (state: { activeStep: number; isPlaying: boolean; reducedMotion: boolean }) => void;
+}
+
+export function NfcAttendanceSim({ lang, onSyncChange }: SimSyncProps) {
   const steps: [
     { title: string; caption: string },
     { title: string; caption: string },
@@ -46,6 +51,7 @@ export function NfcAttendanceSim({ lang }: { lang: 'id' | 'en' }) {
       title={lang === 'id' ? 'ALUR PRESENSI SMART CARD NFC' : 'NFC SMART CARD ATTENDANCE FLOW'}
       icon={<Smartphone className="w-4 h-4" />}
       steps={steps}
+      onSyncChange={onSyncChange}
       renderStage={(step, reducedMotion) => {
         const nodes = [
           {

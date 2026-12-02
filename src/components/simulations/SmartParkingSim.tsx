@@ -4,7 +4,12 @@ import React from 'react';
 import { Car } from 'lucide-react';
 import { ProjectWorkflowSim } from './ProjectWorkflowSim';
 
-export function SmartParkingSim({ lang }: { lang: 'id' | 'en' }) {
+interface SimSyncProps {
+  lang: 'id' | 'en';
+  onSyncChange?: (state: { activeStep: number; isPlaying: boolean; reducedMotion: boolean }) => void;
+}
+
+export function SmartParkingSim({ lang, onSyncChange }: SimSyncProps) {
   const steps: [
     { title: string; caption: string },
     { title: string; caption: string },
@@ -46,6 +51,7 @@ export function SmartParkingSim({ lang }: { lang: 'id' | 'en' }) {
       title={lang === 'id' ? 'ALUR SMART PARKING SYSTEM' : 'SMART PARKING SYSTEM FLOW'}
       icon={<Car className="w-4 h-4" />}
       steps={steps}
+      onSyncChange={onSyncChange}
       renderStage={(step, reducedMotion) => {
         const slotOccupied = step === 2;
         const slotDetected = step >= 1;

@@ -4,7 +4,12 @@ import React from 'react';
 import { Wind } from 'lucide-react';
 import { ProjectWorkflowSim } from './ProjectWorkflowSim';
 
-export function AirQualitySim({ lang }: { lang: 'id' | 'en' }) {
+interface SimSyncProps {
+  lang: 'id' | 'en';
+  onSyncChange?: (state: { activeStep: number; isPlaying: boolean; reducedMotion: boolean }) => void;
+}
+
+export function AirQualitySim({ lang, onSyncChange }: SimSyncProps) {
   const steps: [
     { title: string; caption: string },
     { title: string; caption: string },
@@ -52,6 +57,7 @@ export function AirQualitySim({ lang }: { lang: 'id' | 'en' }) {
       title={lang === 'id' ? 'ALUR MONITORING KUALITAS UDARA' : 'AIR QUALITY MONITORING FLOW'}
       icon={<Wind className="w-4 h-4" />}
       steps={steps}
+      onSyncChange={onSyncChange}
       renderStage={(step, reducedMotion) => {
         const current = readings[step] ?? readings[2];
 

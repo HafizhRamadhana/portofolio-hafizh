@@ -4,7 +4,12 @@ import React from 'react';
 import { Thermometer, Network, Monitor, Server } from 'lucide-react';
 import { ProjectWorkflowSim } from './ProjectWorkflowSim';
 
-export function ScadaTemperatureSim({ lang }: { lang: 'id' | 'en' }) {
+interface SimSyncProps {
+  lang: 'id' | 'en';
+  onSyncChange?: (state: { activeStep: number; isPlaying: boolean; reducedMotion: boolean }) => void;
+}
+
+export function ScadaTemperatureSim({ lang, onSyncChange }: SimSyncProps) {
   const steps: [
     { title: string; caption: string },
     { title: string; caption: string },
@@ -46,6 +51,7 @@ export function ScadaTemperatureSim({ lang }: { lang: 'id' | 'en' }) {
       title={lang === 'id' ? 'ALUR MONITORING SUHU SCADA IP' : 'SCADA IP TEMPERATURE FLOW'}
       icon={<Server className="w-4 h-4" />}
       steps={steps}
+      onSyncChange={onSyncChange}
       renderStage={(step, reducedMotion) => {
         const nodes = [
           {

@@ -14,6 +14,7 @@ interface ProjectWorkflowSimProps {
   icon: React.ReactNode;
   steps: [WorkflowStep, WorkflowStep, WorkflowStep];
   renderStage: (activeStep: number, reducedMotion: boolean) => React.ReactNode;
+  onSyncChange?: (state: { activeStep: number; isPlaying: boolean; reducedMotion: boolean }) => void;
 }
 
 const STEP_DELAYS_MS = [1500, 1500, 2000]; // Total 5.0s loop cycle
@@ -38,8 +39,14 @@ export function ProjectWorkflowSim({
   icon,
   steps,
   renderStage,
+  onSyncChange,
 }: ProjectWorkflowSimProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const onSyncRef = useRef(onSyncChange);
+  useEffect(() => {
+    onSyncRef.current = onSyncChange;
+  }, [onSyncChange]);
+
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionClient,
@@ -105,6 +112,14 @@ export function ProjectWorkflowSim({
     ? (manualStep !== null ? manualStep : steps.length - 1)
     : activeStep;
   const progressPercent = ((shownStep + 1) / steps.length) * 100;
+
+  useEffect(() => {
+    onSyncRef.current?.({
+      activeStep: shownStep,
+      isPlaying: isVisible && isActivelyPlaying,
+      reducedMotion,
+    });
+  }, [shownStep, isVisible, isActivelyPlaying, reducedMotion]);
 
   return (
     <div
